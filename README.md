@@ -41,6 +41,8 @@ for the attached controls:
 | --- | --- | --- | --- |
 | `drive` | Drive | 0–48 | 24 |
 | `character` | Character, fat to tight | 0–1 | 0.4 |
+| `attack` | Distorted high-frequency voicing | Cut / Flat / Boost | Flat |
+| `grunt` | Distorted low-frequency voicing | Cut / Flat / Boost | Flat |
 | `blend` | Dry/wet blend | 0–1 | 0.85 |
 | `level` | Output level (dB) | −24–24 | 0 |
 | `bypass` | Latency-compensated bypass (right footswitch) | bool | false |
@@ -52,21 +54,24 @@ for the attached controls:
 
 Drive retains BASSMVRK's mapping (`drive / 48` internally); it is not a literal
 48 dB input gain. Character combines attack emphasis and grunt coupling as in
-the source, rather than exposing new pedal switches. Parameter IDs remain stable. Double-click a knob to reset it; drag to adjust,
+the source. Attack and Grunt are separate three-position switches below the EQ.
+Click to cycle or drag; both affect only the distorted signal. Flat/Flat adds
+no switch filtering and is restored for older sessions. Parameter IDs remain stable. Double-click a knob to reset it; drag to adjust,
 or use the keyboard when focused. Click a mid-frequency switch to cycle, or
 drag it. Footswitch LEDs show their saved enabled state.
 
 ## Extraction scope
 
-The unchanged engine, supporting math/filter classes, wet level matcher and
+The original engine, supporting math/filter classes, wet level matcher and
 B7K analysis script are tracked in [the import manifest](docs/import-manifest.json),
 including their SHA-256 hashes. Source: sibling `BASSMVRK-VST`, HEAD
 `e990b4ac2ab9ca917862eebcffd84b04500177fe`, **working-tree snapshot including
 uncommitted changes**, imported 2026-11-02. That source project was not modified.
 The local B7K research documents are retained in `docs/reference/b7k-ultra`.
 
-Signal path: 4x IIR oversampling → per-channel DARKMATTER engine → original
-stereo-linked wet level matcher → linear dry/wet blend → downsampling → 5 Hz
+Signal path (0.1.3): 4x IIR oversampling → Attack/Grunt on the wet input →
+pedal-calibrated DARKMATTER engine → fixed wet recovery gain → linear dry/wet
+blend → downsampling → 5 Hz
 DC blocker → four-band EQ → output gain. Parameter smoothing is 30 ms. The host bypass uses
 an integer-delayed dry signal, keeps processing warm and preserves latency.
 Supports mono and stereo; oversized host blocks are split without reallocating.
@@ -77,8 +82,12 @@ preamp and CLEAN-dependent sustain matching. Consequently this is not a render
 of the complete BASSMVRK chain. Blend zero still traverses the oversampling and
 DC blocker; use Bypass for a pure delayed dry path.
 
-This is the existing B7K-inspired DARKMATTER implementation, including its
-extended drive range, JFET surrogate and CMOS approximation. It does not claim
+This is a B7K-inspired DARKMATTER implementation with empirical pedal voicing,
+a JFET surrogate and CMOS approximation. The 0.1.3 calibration removes the
+second upper-drive boost and extra mid recovery, widens output bandwidth and
+replaces automatic wet matching with fixed gain. See
+[the DI/DG calibration](docs/IMPERIUM-CALIBRATION.md) for matched-state evidence
+and limits. Active-distortion presets change in sound and level. It does not claim
 an exact hardware B7K Ultra recreation; the EQ uses RBJ shelves/bells with relative small-signal fits to the physical
 pedal measurements, not a reconstruction of its Baxandall circuit.
 See [the measurement analysis](docs/PEDAL-EQ-CALIBRATION.md) for fitted centres,
@@ -112,7 +121,8 @@ canvas, default 936×768, with proportional resizing down to 624×512.
 fonts were copied from `WITCHMVRK-VST` (HEAD
 `17c40c6b8f9083896dbca7fba2d6fd17b5d2dd5f`, local working tree). The footswitch
 class is unchanged; the editor masks its source photograph's backdrop.
-`Source/DSP/Biquad.h` is copied unchanged from BASSMVRK. Both sibling projects
+`Source/DSP/Biquad.h` originated in BASSMVRK and now also supports first-order
+shelves for the measured Attack/Grunt voicing. Both sibling projects
 remain untouched.
 
 The left switch disables only the distortion mix, leaving EQ and Level active.
@@ -155,3 +165,8 @@ Use `SKIP_NOTARIZATION=1 ./package.sh` only for a signed-only local package.
 Apple acceptance, stapling and Gatekeeper assessment must pass before reporting
 successful notarization. The notarization result is retained beside the package.
 The package contains the current build architecture (arm64 on this machine).
+
+Attack/Grunt use relative response fits to pedal captures 18–21, with flat
+reference 17. In 0.1.3 these filters precede the nonlinear engine to also shape
+saturation; this remains an empirical approximation of the switch circuits. Grunt Cut is provisional because its source
+capture had unreliable alignment. See [switch calibration](docs/PEDAL-SWITCH-CALIBRATION.md).

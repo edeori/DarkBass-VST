@@ -1,0 +1,155 @@
+{
+  "method": "28 log-spaced 70\u20136500 Hz bands, 8192-point Hann/Welch, scalar gain removed per excerpt; envelope = 100 ms RMS dB, DG frames above -60 dBFS, scalar gain removed",
+  "limits": "Same recording and hardware setting; held-out time excerpts, not independent instruments/settings. Hardware phase/delay not nulled. Raw amplitude metrics include recording-chain gain. No listening result claimed.",
+  "sourceSha256": {
+    "DI": "f33aec5fe275fdc6b9b4a532e8509d1a215f9d79721f13206cf76978cc5882a4",
+    "DG": "e920594b9bc7613a86a2c8c8238f85eaa9c02f9ae022d35c3b62239fa4503e1e",
+    "state": "64d2fe2bae1428775c055f9a6d61649246e246cbfa65f9c83fddee5e8ce6b032"
+  },
+  "rendersSha256": {
+    "before": "b384e45b86fa8f1d361d49fb4b7987f93653b895987d1c82613ccc40b0aa539b",
+    "after": "25df6ab0921e62b7ac120700eb763ea07fb812efee35ea67b40cd6893a93d18f"
+  },
+  "results": {
+    "before": [
+      {
+        "startSeconds": 5,
+        "durationSeconds": 12,
+        "role": "held-out",
+        "shapeErrorDb": 6.480151372521938,
+        "rmsDifferenceDb": 3.9677815287328166,
+        "envelopeShapeErrorDb": 3.411978134670802
+      },
+      {
+        "startSeconds": 20,
+        "durationSeconds": 12,
+        "role": "fit",
+        "shapeErrorDb": 6.683619495150393,
+        "rmsDifferenceDb": 4.658357555156012,
+        "envelopeShapeErrorDb": 1.3826535407210023
+      },
+      {
+        "startSeconds": 60,
+        "durationSeconds": 12,
+        "role": "held-out",
+        "shapeErrorDb": 6.489476287300981,
+        "rmsDifferenceDb": 1.7359383940630289,
+        "envelopeShapeErrorDb": 1.6644198893497688
+      },
+      {
+        "startSeconds": 100,
+        "durationSeconds": 12,
+        "role": "held-out",
+        "shapeErrorDb": 7.524341446338474,
+        "rmsDifferenceDb": -0.5367244118755542,
+        "envelopeShapeErrorDb": 3.656948313995722
+      },
+      {
+        "startSeconds": 140,
+        "durationSeconds": 12,
+        "role": "held-out",
+        "shapeErrorDb": 6.952901109835215,
+        "rmsDifferenceDb": 1.2676944046804328,
+        "envelopeShapeErrorDb": 1.2808297990751487
+      },
+      {
+        "startSeconds": 200,
+        "durationSeconds": 12,
+        "role": "held-out",
+        "shapeErrorDb": 6.569522279365586,
+        "rmsDifferenceDb": 2.812364072219265,
+        "envelopeShapeErrorDb": 1.762372304150695
+      },
+      {
+        "startSeconds": 240,
+        "durationSeconds": 12,
+        "role": "held-out",
+        "shapeErrorDb": 6.7136009970952015,
+        "rmsDifferenceDb": 4.215069770984759,
+        "envelopeShapeErrorDb": 1.384697212368195
+      }
+    ],
+    "after": [
+      {
+        "startSeconds": 5,
+        "durationSeconds": 12,
+        "role": "held-out",
+        "shapeErrorDb": 2.539563909625122,
+        "rmsDifferenceDb": -0.3489943313127304,
+        "envelopeShapeErrorDb": 2.1473711129404216
+      },
+      {
+        "startSeconds": 20,
+        "durationSeconds": 12,
+        "role": "fit",
+        "shapeErrorDb": 2.5799242535575275,
+        "rmsDifferenceDb": -0.33819320756992877,
+        "envelopeShapeErrorDb": 0.5790275472522642
+      },
+      {
+        "startSeconds": 60,
+        "durationSeconds": 12,
+        "role": "held-out",
+        "shapeErrorDb": 2.3089304248260087,
+        "rmsDifferenceDb": -1.2339659184190792,
+        "envelopeShapeErrorDb": 0.35304052192351315
+      },
+      {
+        "startSeconds": 100,
+        "durationSeconds": 12,
+        "role": "held-out",
+        "shapeErrorDb": 2.5103968176608085,
+        "rmsDifferenceDb": -0.9870051825391006,
+        "envelopeShapeErrorDb": 0.9171396445700559
+      },
+      {
+        "startSeconds": 140,
+        "durationSeconds": 12,
+        "role": "held-out",
+        "shapeErrorDb": 2.621387179981924,
+        "rmsDifferenceDb": -1.0416542165478282,
+        "envelopeShapeErrorDb": 0.43555771125182985
+      },
+      {
+        "startSeconds": 200,
+        "durationSeconds": 12,
+        "role": "held-out",
+        "shapeErrorDb": 2.5726489933331624,
+        "rmsDifferenceDb": -0.8742483321130037,
+        "envelopeShapeErrorDb": 0.46281532468953884
+      },
+      {
+        "startSeconds": 240,
+        "durationSeconds": 12,
+        "role": "held-out",
+        "shapeErrorDb": 2.573879884015525,
+        "rmsDifferenceDb": -0.36555002138114384,
+        "envelopeShapeErrorDb": 0.6859722557988003
+      }
+    ]
+  },
+  "peaks": {
+    "before": {
+      "peak": 1.0341733694076538,
+      "overFullScaleSamples": 41
+    },
+    "after": {
+      "peak": 0.9889296293258667,
+      "overFullScaleSamples": 0
+    }
+  },
+  "shapeImprovementFraction": [
+    0.6081011439958419,
+    0.6139929486665855,
+    0.644203889095909,
+    0.6663632511144975,
+    0.6229793666597897,
+    0.6083963363038323,
+    0.6166170904214929
+  ],
+  "acceptance": {
+    "everyExcerptImprovesAtLeast35Percent": true,
+    "meanEnvelopeErrorImproves": true,
+    "noRenderedFullScaleOvers": true
+  }
+}

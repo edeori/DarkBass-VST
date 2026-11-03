@@ -1,19 +1,21 @@
 #pragma once
 #include <juce_dsp/juce_dsp.h>
 #include "Distortion/DarkmatterEngine.h"
-#include "Distortion/WetLevelMatcher.h"
 #include <array>
 #include "ToneStack.h"
+#include "PedalVoicing.h"
 
-// Full-band extraction of BASSMVRK's DARKMATTER processing path.
-// The engine and stereo-linked wet level matcher are unchanged imports.
+// Pedal-calibrated full-band path. Fixed wet gain preserves the level-dependent
+// saturation/envelope instead of normalising it back to the DI. See
+// docs/IMPERIUM-CALIBRATION.md for the matched-state DI/DG validation.
 class DarkBassPreamp
 {
 public:
     ToneStack toneStack;
+    void setSwitches(int attack, int grunt) { voicing.setParameters(attack, grunt); }
     void setParameters(float drive, float character, float blendValue, float levelDb)
     {
-        for (auto& engine : engines) engine.setParameters(drive / 48.0, character);
+        for (auto& engine : engines) engine.setParameters(drive / 48.0, character, true);
         blend.setTargetValue(blendValue);
         level.setTargetValue(juce::Decibels::decibelsToGain(levelDb));
     }
@@ -23,7 +25,7 @@ public:
             spec.numChannels, 2, juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR, true, true);
         oversampling->initProcessing(spec.maximumBlockSize);
         for (auto& engine : engines) engine.prepare(spec.sampleRate * 4.0);
-        matcher.prepare(spec.sampleRate * 4.0);
+        voicing.prepare(spec.sampleRate * 4.0, (int) spec.numChannels);
         toneStack.prepare(spec.sampleRate, (int) spec.numChannels);
         blend.reset(spec.sampleRate * 4.0, 0.03);
         level.reset(spec.sampleRate, 0.03);
@@ -34,7 +36,7 @@ public:
     {
         if (oversampling) oversampling->reset();
         for (auto& engine : engines) engine.reset();
-        matcher.reset();
+        voicing.reset();
         toneStack.reset();
         blend.setCurrentAndTargetValue(blend.getTargetValue());
         level.setCurrentAndTargetValue(level.getTargetValue());
@@ -47,16 +49,15 @@ public:
         auto up = oversampling->processSamplesUp(block);
         for (size_t n = 0; n < up.getNumSamples(); ++n)
         {
+            voicing.advance();
             std::array<float, 2> dry{}, wet{};
-            double dryPower = 0, wetPower = 0;
             for (size_t ch = 0; ch < up.getNumChannels(); ++ch)
             {
                 dry[ch] = up.getSample((int) ch, (int) n);
-                wet[ch] = engines[ch].processSample(dry[ch]);
-                dryPower += (double) dry[ch] * dry[ch];
-                wetPower += (double) wet[ch] * wet[ch];
+                wet[ch] = engines[ch].processSample(voicing.processSample((int)ch, dry[ch]));
             }
-            const auto gain = matcher.process(dryPower / up.getNumChannels(), wetPower / up.getNumChannels());
+            // Fixed recovery gain; the manual Level remains independent.
+            constexpr auto gain = 0.34f;
             const auto mix = blend.getNextValue();
             for (size_t ch = 0; ch < up.getNumChannels(); ++ch)
                 up.setSample((int) ch, (int) n, dry[ch] + mix * (wet[ch] * gain - dry[ch]));
@@ -78,7 +79,7 @@ public:
 private:
     std::unique_ptr<juce::dsp::Oversampling<float>> oversampling;
     std::array<bassmvrk::distortion::DarkmatterEngine, 2> engines;
-    bassmvrk::distortion::WetLevelMatcher matcher;
+    PedalVoicing voicing;
     juce::SmoothedValue<float> blend{0.85f}, level{1.0f};
     std::array<float, 2> previousInput{}, previousOutput{};
     float dcCoefficient = 0;

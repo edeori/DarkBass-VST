@@ -41,6 +41,12 @@ fi
 if [[ -n "$juce_path" ]]; then
   cmake_args+=("-DDARKBASS_JUCE_PATH=$juce_path")
 fi
+if [[ -n "${CMAKE_OSX_ARCHITECTURES:-}" ]]; then
+  cmake_args+=("-DCMAKE_OSX_ARCHITECTURES=$CMAKE_OSX_ARCHITECTURES")
+fi
+if [[ -n "${CMAKE_OSX_DEPLOYMENT_TARGET:-}" ]]; then
+  cmake_args+=("-DCMAKE_OSX_DEPLOYMENT_TARGET=$CMAKE_OSX_DEPLOYMENT_TARGET")
+fi
 JOBS="${BUILD_JOBS:-$(sysctl -n hw.ncpu 2>/dev/null || echo 4)}"
 targets=(DarkBass_VST3 DarkBass_Standalone DarkBassSnapshot)
 if [[ "$PLATFORM" == Darwin ]]; then targets+=(DarkBass_AU); fi

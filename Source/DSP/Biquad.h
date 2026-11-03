@@ -29,6 +29,21 @@ namespace bassmvrk
             b0 = 1.0; b1 = b2 = a1 = a2 = 0.0;
         }
 
+        // First-order shelf: geometric mean of pole/zero frequencies is hz.
+        // Used by the measured wet-path Attack/Grunt response approximation.
+        void setFirstOrderShelf(double sampleRate, double hz, double gainDb, bool high) noexcept
+        {
+            const auto gain = std::pow(10.0, gainDb / 20.0);
+            const auto root = std::sqrt(gain);
+            const auto w = std::tan(juce::MathConstants<double>::pi
+                * juce::jlimit(1.0, sampleRate * 0.49, hz) / sampleRate);
+            const auto zero = high ? w / root : w * root;
+            const auto pole = high ? w * root : w / root;
+            const auto scale = high ? gain : 1.0;
+            setNormalised(scale * (1.0 + zero), scale * (zero - 1.0), 0.0,
+                          1.0 + pole, pole - 1.0, 0.0);
+        }
+
         void setLowpass (double sampleRate, double hz, double q) noexcept
         {
             const auto [cosW, alpha] = prewarp (sampleRate, hz, q);

@@ -66,10 +66,10 @@ int runUIandEqTests()
     const auto set=[&](const char* id,float value){auto* p=state.getParameter(id);p->setValueNotifyingHost(p->convertTo0to1(value));};
     const auto get=[&](const char* id){return state.getRawParameterValue(id)->load();};
     std::unique_ptr<juce::AudioProcessorEditor> editor(processor.createEditor());
-    for(const auto* id:{"drive","character","blend","level","bass","low_mid","high_mid","treble","low_mid_frequency","high_mid_frequency"})
+    for(const auto* id:{"drive","character","blend","level","bass","low_mid","high_mid","treble","low_mid_frequency","high_mid_frequency","attack","grunt"})
     {
         auto* slider=dynamic_cast<juce::Slider*>(editor->findChildWithID(id));
-        check(slider!=nullptr,"all ten continuous/discrete controls exist");
+        check(slider!=nullptr,"all continuous/discrete controls exist");
         if(slider)
         {
             const auto value=slider->getMaximum();slider->setValue(value,juce::sendNotificationSync);
@@ -87,17 +87,18 @@ int runUIandEqTests()
             set(id,0);check(!button->getToggleState(),"automation updates footswitch LED state");}
     }
     set("bass",7.2f);set("low_mid",-5);set("high_mid",3);set("treble",-9);
-    set("low_mid_frequency",2);set("high_mid_frequency",0);set("distortion_enabled",0);
+    set("low_mid_frequency",2);set("high_mid_frequency",0);set("distortion_enabled",0);set("attack",2);set("grunt",0);
     juce::MemoryBlock saved;processor.getStateInformation(saved);
     DarkBassAudioProcessor restored;restored.setStateInformation(saved.getData(),(int)saved.getSize());
-    for(auto* id:{"bass","low_mid","high_mid","treble","low_mid_frequency","high_mid_frequency","distortion_enabled"})
+    for(auto* id:{"bass","low_mid","high_mid","treble","low_mid_frequency","high_mid_frequency","distortion_enabled","attack","grunt"})
         check(std::abs(get(id)-restored.getValueTreeState().getRawParameterValue(id)->load())<1e-5,"new controls state round trip");
     auto legacy=state.copyState();
-    for(auto* id:{"bass","low_mid","high_mid","treble","low_mid_frequency","high_mid_frequency","distortion_enabled"})
+    for(auto* id:{"bass","low_mid","high_mid","treble","low_mid_frequency","high_mid_frequency","distortion_enabled","attack","grunt"})
         legacy.removeChild(legacy.getChildWithProperty("id",id),nullptr);
     juce::MemoryBlock old;juce::AudioProcessor::copyXmlToBinary(*legacy.createXml(),old);
     processor.setStateInformation(old.getData(),(int)old.getSize());
     check(std::abs(get("bass"))<1e-6 && std::abs(get("treble"))<1e-6 && get("distortion_enabled")>.5f && std::abs(get("low_mid_frequency")-1)<1e-6,"legacy state restores neutral defaults");
+    check(get("attack")==1 && get("grunt")==1,"legacy sessions default both voicing switches to Flat");
     editor->setSize(624,512);
     for(auto* child:editor->getChildren())check(editor->getLocalBounds().contains(child->getBounds()),"minimum size contains controls");
 

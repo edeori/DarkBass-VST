@@ -32,6 +32,7 @@ private:
     void updateParameters();
     juce::AudioProcessorValueTreeState parameters;
     std::atomic<float> *drive, *character, *blend, *level, *bypass;
+    std::atomic<float> *attack, *grunt;
     std::atomic<float> *distortionEnabled, *bass, *lowMid, *highMid, *treble, *lowMidFrequency, *highMidFrequency;
     DarkBassPreamp preamp;
     juce::dsp::DryWetMixer<float> bypassMixer{1024};

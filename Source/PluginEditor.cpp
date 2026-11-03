@@ -105,6 +105,14 @@ DarkBassAudioProcessorEditor::DarkBassAudioProcessorEditor(DarkBassAudioProcesso
     addAndMakeVisible(lowFrequency);addAndMakeVisible(highFrequency);
     lowAttachment=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(state,"low_mid_frequency",lowFrequency);
     highAttachment=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(state,"high_mid_frequency",highFrequency);
+    attackSwitch.setName("Attack"); attackSwitch.setComponentID("attack");
+    gruntSwitch.setName("Grunt"); gruntSwitch.setComponentID("grunt");
+    attackSwitch.setTooltip("Attack: Cut / Flat / Boost — high-frequency voicing of the distorted signal. Click to cycle or drag.");
+    gruntSwitch.setTooltip("Grunt: Cut / Flat / Boost — low-frequency voicing of the distorted signal. Click to cycle or drag.");
+    attackSwitch.onValueChange=[this]{repaint();}; gruntSwitch.onValueChange=[this]{repaint();};
+    addAndMakeVisible(attackSwitch); addAndMakeVisible(gruntSwitch);
+    attackAttachment=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(state,"attack",attackSwitch);
+    gruntAttachment=std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(state,"grunt",gruntSwitch);
     distortionSwitch.setName("Distortion on/off");distortionSwitch.setComponentID("distortion_enabled");
     bypassSwitch.setName("Effect bypass");bypassSwitch.setComponentID("bypass");
     distortionSwitch.setTooltip("Switch distortion on/off; EQ and Level stay active");
@@ -128,6 +136,7 @@ void DarkBassAudioProcessorEditor::resized()
 {
     for(size_t i=0;i<8;++i)knobs[i].setBounds(bounds(centres[i%4]-80,i<4?161:406,160,160));
     lowFrequency.setBounds(bounds(331,324,68,72));highFrequency.setBounds(bounds(845,324,68,72));
+    attackSwitch.setBounds(bounds(462,646,68,72)); gruntSwitch.setBounds(bounds(716,646,68,72));
     for(auto* sw:{&distortionSwitch,&bypassSwitch})
     {
         const auto x=sw==&distortionSwitch?227.0f:1018.0f;
@@ -165,6 +174,10 @@ void DarkBassAudioProcessorEditor::paint(juce::Graphics& g)
     const juce::String lows[]{"250 Hz","500 Hz","1 kHz"}, highs[]{"750 Hz","1.5 kHz","3 kHz"};
     text(lows[juce::roundToInt(lowFrequency.getValue())],306,399,118,23,19);
     text(highs[juce::roundToInt(highFrequency.getValue())],820,399,118,23,19);
+    const juce::String voicings[]{"CUT","FLAT","BOOST"};
+    text("ATTACK",421,608,150,27,23,true); text("GRUNT",675,608,150,27,23,true);
+    text(voicings[juce::roundToInt(attackSwitch.getValue())],421,727,150,25,21);
+    text(voicings[juce::roundToInt(gruntSwitch.getValue())],675,727,150,25,21);
     text("DISTORTION",127,845,200,30,22,true);text("ENGAGE",918,845,200,30,22,true);
     text("D A R K B A S S",372,848,500,42,33,true);
     text("M O T H   P R O D U C T I O N",382,891,480,24,17);

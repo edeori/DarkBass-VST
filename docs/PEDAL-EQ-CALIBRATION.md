@@ -92,3 +92,7 @@ Eredmény: Release VST3, AU és Standalone build sikeres; CTest 1/1 sikeres,
 csomagok a `build/VST3`, `build/AU` és `build/Standalone` mappákban vannak.
 Ez a futás nem telepítette a DAW által használt AU-t; új hallgatási vagy fizikai
 mérés nem történt.
+
+A 0.1.2-es kiegészítés külön Attack/Grunt kapcsolókat ad a wet jelúthoz,
+a torzítómag átírása nélkül. A felhasználható relatív kapcsolóhatás és a
+21-es felvétel korlátai a [kapcsolóelemzésben](PEDAL-SWITCH-CALIBRATION.md) szerepelnek.

@@ -22,12 +22,13 @@ private:
         FrequencySwitch();
         void paint(juce::Graphics&) override;
         void mouseUp(const juce::MouseEvent&) override;
-    } lowFrequency, highFrequency;
+    } lowFrequency, highFrequency, attackSwitch, gruntSwitch;
     juce::Image plate;
     juce::Typeface::Ptr headingFont, labelFont;
     std::array<juce::Slider,8> knobs;
     std::array<std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>,8> attachments;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> lowAttachment, highAttachment;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> attackAttachment, gruntAttachment;
     witchmvrk::ui::PedalFootswitchButton distortionSwitch, bypassSwitch;
     std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> distortionAttachment, bypassAttachment;
     juce::TooltipWindow tooltip{this,700};

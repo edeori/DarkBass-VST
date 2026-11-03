@@ -21,6 +21,10 @@ juce::AudioProcessorValueTreeState::ParameterLayout makeParameters()
         StringArray{"250 Hz", "500 Hz", "1 kHz"}, 1));
     layout.add(std::make_unique<AudioParameterChoice>(ParameterID{"high_mid_frequency", 1}, "High Mid Frequency",
         StringArray{"750 Hz", "1.5 kHz", "3 kHz"}, 1));
+    layout.add(std::make_unique<AudioParameterChoice>(ParameterID{"attack", 1}, "Attack",
+        StringArray{"Cut", "Flat", "Boost"}, 1));
+    layout.add(std::make_unique<AudioParameterChoice>(ParameterID{"grunt", 1}, "Grunt",
+        StringArray{"Cut", "Flat", "Boost"}, 1));
     return layout;
 }
 }
@@ -37,6 +41,7 @@ DarkBassAudioProcessor::DarkBassAudioProcessor()
     highMid = parameters.getRawParameterValue("high_mid"); treble = parameters.getRawParameterValue("treble");
     lowMidFrequency = parameters.getRawParameterValue("low_mid_frequency");
     highMidFrequency = parameters.getRawParameterValue("high_mid_frequency");
+    attack = parameters.getRawParameterValue("attack"); grunt = parameters.getRawParameterValue("grunt");
 }
 bool DarkBassAudioProcessor::isBusesLayoutSupported(const BusesLayout& layout) const
 {
@@ -46,6 +51,7 @@ bool DarkBassAudioProcessor::isBusesLayoutSupported(const BusesLayout& layout) c
 }
 void DarkBassAudioProcessor::updateParameters()
 {
+    preamp.setSwitches(juce::roundToInt(attack->load()), juce::roundToInt(grunt->load()));
     preamp.setParameters(drive->load(), character->load(), distortionEnabled->load() > 0.5f ? blend->load() : 0.0f, level->load());
     preamp.toneStack.setParameters(bass->load(), lowMid->load(), highMid->load(), treble->load(),
         juce::roundToInt(lowMidFrequency->load()), juce::roundToInt(highMidFrequency->load()));

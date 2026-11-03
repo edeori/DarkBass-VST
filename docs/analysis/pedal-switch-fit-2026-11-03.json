@@ -1,0 +1,524 @@
+{
+  "method": "4096 Hann Welch H1 relative magnitude; >0.9 coherence in both captures; 90–5800 Hz log grid; robust first-order shelf + gain",
+  "limitations": "Cross-session drift unresolved. 21 original alignment unreliable: provisional spectral-only approximation, not timing recovery. Single low-level probe, no joint-switch or input-level validation. Flat refers to legacy plugin sound, not an absolute hardware calibration.",
+  "audit": [
+    {
+      "id": "17",
+      "calibration": "bypass-ellenorzesek/B03",
+      "reference": null,
+      "physicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nPREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 12 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Blend tér vissza maximumra; igazold vissza.",
+      "pluginParameters": [
+        {
+          "id": "3016415",
+          "name": "Bass",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "93823057",
+          "name": "Blend",
+          "normalizedValue": 1.0
+        },
+        {
+          "id": "95852938",
+          "name": "Drive",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "102865796",
+          "name": "Level",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "119674952",
+          "name": "High Mid Frequency",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "356822749",
+          "name": "Low Mid",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "462557739",
+          "name": "High Mid",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "773352680",
+          "name": "Bypass",
+          "normalizedValue": 0.0
+        },
+        {
+          "id": "1281885780",
+          "name": "Treble",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "1564195625",
+          "name": "Character",
+          "normalizedValue": 0.400000005960464
+        },
+        {
+          "id": "1816769951",
+          "name": "Distortion",
+          "normalizedValue": 1.0
+        },
+        {
+          "id": "1850080890",
+          "name": "Low Mid Frequency",
+          "normalizedValue": 0.5
+        }
+      ],
+      "timestamp": "2026-11-03T20:01:10Z",
+      "originalAlignmentReliable": true,
+      "originalCorrelation": 0.920633106206268,
+      "bypassAnalysis": {
+        "schemaVersion": 1,
+        "passed": true,
+        "noiseDbFS": -92.77372530678548,
+        "signalDbFS": -52.24574903834615,
+        "peakDbFS": -41.754028957700015,
+        "snrDb": 40.52797626843933,
+        "latencySamples": 740.0,
+        "repeatDriftSamples": 0.0,
+        "minimumCorrelation": 0.972294712155704,
+        "issues": [],
+        "scope": "Bypassed signal-path check only; not proof of physical wiring, electrical safety or absolute level calibration."
+      }
+    },
+    {
+      "id": "18",
+      "calibration": "bypass-ellenorzesek/B02",
+      "reference": "17",
+      "physicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nTEENDŐ: High Mid vissza középre és 1500 Hz-re; torzítás BE; Drive 12 óra; Attack: lejtő jelhez (↘).\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass közép; Low Mid közép; High Mid közép; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 12 óra; Level közép; Master 9 óra. Attack: balról jobbra lejtő jel (↘); Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+      "pluginParameters": [
+        {
+          "id": "3016415",
+          "name": "Bass",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "93823057",
+          "name": "Blend",
+          "normalizedValue": 1.0
+        },
+        {
+          "id": "95852938",
+          "name": "Drive",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "102865796",
+          "name": "Level",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "119674952",
+          "name": "High Mid Frequency",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "356822749",
+          "name": "Low Mid",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "462557739",
+          "name": "High Mid",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "773352680",
+          "name": "Bypass",
+          "normalizedValue": 0.0
+        },
+        {
+          "id": "1281885780",
+          "name": "Treble",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "1564195625",
+          "name": "Character",
+          "normalizedValue": 0.400000005960464
+        },
+        {
+          "id": "1816769951",
+          "name": "Distortion",
+          "normalizedValue": 1.0
+        },
+        {
+          "id": "1850080890",
+          "name": "Low Mid Frequency",
+          "normalizedValue": 0.5
+        }
+      ],
+      "timestamp": "2026-11-03T20:32:46Z",
+      "originalAlignmentReliable": true,
+      "originalCorrelation": 0.862556063481291,
+      "bypassAnalysis": {
+        "schemaVersion": 1,
+        "passed": true,
+        "noiseDbFS": -91.79316399079372,
+        "signalDbFS": -52.24341048155212,
+        "peakDbFS": -41.755422927575545,
+        "snrDb": 39.5497535092416,
+        "latencySamples": 740.0,
+        "repeatDriftSamples": 0.0,
+        "minimumCorrelation": 0.972432505877486,
+        "issues": [],
+        "scope": "Bypassed signal-path check only; not proof of physical wiring, electrical safety or absolute level calibration."
+      }
+    },
+    {
+      "id": "19",
+      "calibration": "bypass-ellenorzesek/B02",
+      "reference": "17",
+      "physicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nTEENDŐ: Csak az Attack kapcsolót állítsd az emelkedő jelhez (↗).\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass közép; Low Mid közép; High Mid közép; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 12 óra; Level közép; Master 9 óra. Attack: balról jobbra emelkedő jel (↗); Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+      "pluginParameters": [
+        {
+          "id": "3016415",
+          "name": "Bass",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "93823057",
+          "name": "Blend",
+          "normalizedValue": 1.0
+        },
+        {
+          "id": "95852938",
+          "name": "Drive",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "102865796",
+          "name": "Level",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "119674952",
+          "name": "High Mid Frequency",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "356822749",
+          "name": "Low Mid",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "462557739",
+          "name": "High Mid",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "773352680",
+          "name": "Bypass",
+          "normalizedValue": 0.0
+        },
+        {
+          "id": "1281885780",
+          "name": "Treble",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "1564195625",
+          "name": "Character",
+          "normalizedValue": 0.400000005960464
+        },
+        {
+          "id": "1816769951",
+          "name": "Distortion",
+          "normalizedValue": 1.0
+        },
+        {
+          "id": "1850080890",
+          "name": "Low Mid Frequency",
+          "normalizedValue": 0.5
+        }
+      ],
+      "timestamp": "2026-11-03T20:33:12Z",
+      "originalAlignmentReliable": true,
+      "originalCorrelation": 0.820494159218748,
+      "bypassAnalysis": {
+        "schemaVersion": 1,
+        "passed": true,
+        "noiseDbFS": -91.79316399079372,
+        "signalDbFS": -52.24341048155212,
+        "peakDbFS": -41.755422927575545,
+        "snrDb": 39.5497535092416,
+        "latencySamples": 740.0,
+        "repeatDriftSamples": 0.0,
+        "minimumCorrelation": 0.972432505877486,
+        "issues": [],
+        "scope": "Bypassed signal-path check only; not proof of physical wiring, electrical safety or absolute level calibration."
+      }
+    },
+    {
+      "id": "20",
+      "calibration": "bypass-ellenorzesek/B02",
+      "reference": "17",
+      "physicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nTEENDŐ: Attack vissza FLAT-ra; Grunt: lejtő jelhez (↘).\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass közép; Low Mid közép; High Mid közép; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 12 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: balról jobbra lejtő jel (↘). Scarlett/DACCAPO és kábelezés változatlan.",
+      "pluginParameters": [
+        {
+          "id": "3016415",
+          "name": "Bass",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "93823057",
+          "name": "Blend",
+          "normalizedValue": 1.0
+        },
+        {
+          "id": "95852938",
+          "name": "Drive",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "102865796",
+          "name": "Level",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "119674952",
+          "name": "High Mid Frequency",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "356822749",
+          "name": "Low Mid",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "462557739",
+          "name": "High Mid",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "773352680",
+          "name": "Bypass",
+          "normalizedValue": 0.0
+        },
+        {
+          "id": "1281885780",
+          "name": "Treble",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "1564195625",
+          "name": "Character",
+          "normalizedValue": 0.400000005960464
+        },
+        {
+          "id": "1816769951",
+          "name": "Distortion",
+          "normalizedValue": 1.0
+        },
+        {
+          "id": "1850080890",
+          "name": "Low Mid Frequency",
+          "normalizedValue": 0.5
+        }
+      ],
+      "timestamp": "2026-11-03T20:34:14Z",
+      "originalAlignmentReliable": true,
+      "originalCorrelation": 0.762440554218044,
+      "bypassAnalysis": {
+        "schemaVersion": 1,
+        "passed": true,
+        "noiseDbFS": -91.79316399079372,
+        "signalDbFS": -52.24341048155212,
+        "peakDbFS": -41.755422927575545,
+        "snrDb": 39.5497535092416,
+        "latencySamples": 740.0,
+        "repeatDriftSamples": 0.0,
+        "minimumCorrelation": 0.972432505877486,
+        "issues": [],
+        "scope": "Bypassed signal-path check only; not proof of physical wiring, electrical safety or absolute level calibration."
+      }
+    },
+    {
+      "id": "21",
+      "calibration": "bypass-ellenorzesek/B02",
+      "reference": "17",
+      "physicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nTEENDŐ: Csak a Grunt kapcsolót állítsd az emelkedő jelhez (↗).\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass közép; Low Mid közép; High Mid közép; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 12 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: balról jobbra emelkedő jel (↗). Scarlett/DACCAPO és kábelezés változatlan.",
+      "pluginParameters": [
+        {
+          "id": "3016415",
+          "name": "Bass",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "93823057",
+          "name": "Blend",
+          "normalizedValue": 1.0
+        },
+        {
+          "id": "95852938",
+          "name": "Drive",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "102865796",
+          "name": "Level",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "119674952",
+          "name": "High Mid Frequency",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "356822749",
+          "name": "Low Mid",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "462557739",
+          "name": "High Mid",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "773352680",
+          "name": "Bypass",
+          "normalizedValue": 0.0
+        },
+        {
+          "id": "1281885780",
+          "name": "Treble",
+          "normalizedValue": 0.5
+        },
+        {
+          "id": "1564195625",
+          "name": "Character",
+          "normalizedValue": 0.400000005960464
+        },
+        {
+          "id": "1816769951",
+          "name": "Distortion",
+          "normalizedValue": 1.0
+        },
+        {
+          "id": "1850080890",
+          "name": "Low Mid Frequency",
+          "normalizedValue": 0.5
+        }
+      ],
+      "timestamp": "2026-11-03T20:34:28Z",
+      "originalAlignmentReliable": false,
+      "originalCorrelation": 0.464496878398119,
+      "bypassAnalysis": {
+        "schemaVersion": 1,
+        "passed": true,
+        "noiseDbFS": -91.79316399079372,
+        "signalDbFS": -52.24341048155212,
+        "peakDbFS": -41.755422927575545,
+        "snrDb": 39.5497535092416,
+        "latencySamples": 740.0,
+        "repeatDriftSamples": 0.0,
+        "minimumCorrelation": 0.972432505877486,
+        "issues": [],
+        "scope": "Bypassed signal-path check only; not proof of physical wiring, electrical safety or absolute level calibration."
+      }
+    }
+  ],
+  "fits": [
+    {
+      "id": "18",
+      "control": "Attack Cut",
+      "frequencyHz": 1884.5422444177264,
+      "shelfGainDb": -1.0806767023868515,
+      "relativeOutputGainDb": -1.5217025730865459,
+      "fittedRmseDb": 0.17232284665780903,
+      "coherentBins": 445,
+      "anchorHz": [
+        200,
+        500,
+        1000,
+        3000,
+        5000
+      ],
+      "anchorDb": [
+        -1.3846783925894806,
+        -1.744355609599516,
+        -1.8059740324590774,
+        -2.2112652402650372,
+        -2.6029764888361115
+      ],
+      "provisional": false
+    },
+    {
+      "id": "19",
+      "control": "Attack Boost",
+      "frequencyHz": 1298.0966059635812,
+      "shelfGainDb": 8.14600934371581,
+      "relativeOutputGainDb": 4.265908777611577,
+      "fittedRmseDb": 0.5880975444132968,
+      "coherentBins": 475,
+      "anchorHz": [
+        200,
+        500,
+        1000,
+        3000,
+        5000
+      ],
+      "anchorDb": [
+        4.163111488622469,
+        5.7085033886262435,
+        7.431560596798107,
+        10.84851016320297,
+        12.095622208142913
+      ],
+      "provisional": false
+    },
+    {
+      "id": "20",
+      "control": "Grunt Boost",
+      "frequencyHz": 517.5645405396001,
+      "shelfGainDb": 9.536775801722719,
+      "relativeOutputGainDb": 0.49951168651872874,
+      "fittedRmseDb": 0.2719266166585043,
+      "coherentBins": 461,
+      "anchorHz": [
+        200,
+        500,
+        1000,
+        3000,
+        5000
+      ],
+      "anchorDb": [
+        8.535771646195121,
+        5.3495448181998375,
+        3.2130988667686498,
+        0.7216069510866714,
+        0.37565821448434455
+      ],
+      "provisional": false
+    },
+    {
+      "id": "21",
+      "control": "Grunt Cut",
+      "frequencyHz": 2345.735613494548,
+      "shelfGainDb": -9.853644992625222,
+      "relativeOutputGainDb": -1.4200118462873152,
+      "fittedRmseDb": 0.7476634501890177,
+      "coherentBins": 415,
+      "anchorHz": [
+        200,
+        500,
+        1000,
+        3000,
+        5000
+      ],
+      "anchorDb": [
+        -11.343211202200301,
+        -9.677994932158454,
+        -9.887236261447782,
+        -5.15614315882252,
+        -3.539774526253949
+      ],
+      "provisional": true
+    }
+  ]
+}

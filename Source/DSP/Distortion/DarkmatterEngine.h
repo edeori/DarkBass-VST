@@ -5,7 +5,9 @@
 namespace bassmvrk::distortion
 {
     // DARKMATTER: wet-only engine inspired by the B7K clone analysis. Based on the Black Mirror VII clone
-    // reference, not a verified Ultra trace. See docs/DISTORTION_ENGINES.md.
+    // reference, not a verified Ultra trace. The optional pedal voicing is an
+    // empirical DI/DG calibration, not a claim about physical component values.
+    // See docs/IMPERIUM-CALIBRATION.md.
     class DarkmatterEngine
     {
     public:
@@ -80,7 +82,6 @@ namespace bassmvrk::distortion
             jfetCouplingHP.setAnalogTimeConstant (rate, 1e-9 * (100e3 + 1e6));
             attackHP.setCutoff (rate, 1800.0);
             driveFeedback.setAnalogTimeConstant (rate, 330000.0 * 47e-12);
-            cmosBandwidth.setAnalogTimeConstant (rate, 330000.0 * 220e-12);
             recoveryHP.setAnalogTimeConstant (rate, 1010000.0 * 2.2e-6);
             // Bridged-T (R22 100k, C16 680p, R23 33k, C17 22n) loaded by the
             // first Sallen-Key (R24 10k, R25 22k, C18 1n, C27 1n), solved
@@ -91,13 +92,18 @@ namespace bassmvrk::distortion
                                    notchSection[3], notchSection[4], notchSection[5]);
             bridgedTLowpass.prepare (rate, lowpassSection[0], lowpassSection[1], lowpassSection[2],
                                      lowpassSection[3], lowpassSection[4], lowpassSection[5]);
-            post2.prepare (rate, 22000.0, 47000.0, 1e-9, 2.2e-9);
+            configureOutputVoicing();
             reset();
         }
 
-        void setParameters (double drive01, double character01) noexcept
+        void setParameters (double drive01, double character01, bool usePedalVoicing = false) noexcept
         {
             drive.setTarget (drive01); character.setTarget (character01);
+            if (pedalVoicing != usePedalVoicing)
+            {
+                pedalVoicing = usePedalVoicing;
+                configureOutputVoicing();
+            }
         }
 
         void reset() noexcept
@@ -125,8 +131,10 @@ namespace bassmvrk::distortion
             // BASSMVRK extension: leave the lower half unchanged and add up
             // to 24 dB into the rail/CMOS stages in the upper half. This is a
             // musical gain-range extension, not a claim about the B7K circuit.
+            // Pedal mode omits the SECOND +24 dB boost, which overdrives
+            // the imported engine excessively at the recorded 43.81 setting.
             const auto extraDrive = std::pow (10.0, 1.2 * std::max (0.0, 2.0 * d - 1.0));
-            const auto driven = softRail (preampDriveBoost (d) * extraDrive * (emphasis + driveFeedback.lowpass (gain * emphasis)), 4.0, 0.25);
+            const auto driven = softRail ((pedalVoicing ? 1.0 : preampDriveBoost (d)) * extraDrive * (emphasis + driveFeedback.lowpass (gain * emphasis)), 4.0, 0.25);
             // Continuous fat -> tight coupling macro (not the pedal switch).
             const auto cap = 224.7e-9 * std::pow (4.7 / 224.7, c);
             gruntHP.setAnalogTimeConstant (rate, 6800.0 * cap);
@@ -136,10 +144,19 @@ namespace bassmvrk::distortion
             // BASSMVRK upper-drive voicing: restore clipped mids removed by
             // the deep bridged-T scoop. Keep CMOS bandwidth and the final
             // low-pass on both paths; the lower Drive half is unchanged.
-            return (float) post2.process (voiced + 0.65 * driveBite (d) * (recovered - voiced));
+            // Pedal mode retains the scoop: bypassing it produced excess mids.
+            return (float) post2.process (voiced + (pedalVoicing ? 0.0 : 0.65) * driveBite (d) * (recovered - voiced));
         }
 
     private:
+        void configureOutputVoicing() noexcept
+        {
+            // Empirical wider bandwidth for the real DI/DG pair. These are
+            // effective model time constants, not inferred pedal components.
+            cmosBandwidth.setAnalogTimeConstant(rate, 330000.0 * (pedalVoicing ? 47e-12 : 220e-12));
+            post2.prepare(rate, 22000.0, 47000.0, pedalVoicing ? 0.5e-9 : 1e-9, pedalVoicing ? 1.1e-9 : 2.2e-9);
+        }
+        bool pedalVoicing = false;
         double rate = 48000.0;
         Ramp drive, character;
         OnePole inputHP, jfetCouplingHP, attackHP, driveFeedback, gruntHP, cmosBandwidth, recoveryHP;

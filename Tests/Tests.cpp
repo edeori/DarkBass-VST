@@ -3,6 +3,7 @@
 #include <vector>
 #include <limits>
 int runUIandEqTests();
+int runPedalSwitchTests();
 // Exact equality is deliberate for silence, reset and identical DSP paths.
 JUCE_BEGIN_IGNORE_WARNINGS_GCC_LIKE("-Wfloat-equal")
 namespace {
@@ -232,8 +233,14 @@ void extendedDriveHarmonics (const char* label, double previousThd,
 int main() {
     juce::ScopedJuceInitialiser_GUI juceInit;
     failures += runUIandEqTests();
+    failures += runPedalSwitchTests();
     darkmatterDefinitions(); darkmatterOutputNetwork();
-    engineContract<DarkmatterEngine>("Darkmatter");
+    engineContract<DarkmatterEngine>("Darkmatter legacy extension");
+    struct PedalEngine : DarkmatterEngine
+    {
+        void setParameters(double d,double c){DarkmatterEngine::setParameters(d,c,true);}
+    };
+    engineContract<PedalEngine>("Darkmatter pedal calibration");
     extendedDriveHarmonics<DarkmatterEngine>("retains maximum-drive low-note harmonics",0.000757,80,0.40);
     for(double rate:{44100.0,48000.0,96000.0}) for(int channels:{1,2}) {
         const auto reference=render(rate,channels,128,.2f);

@@ -2,3 +2,9 @@ build/
 JUCE/
 .DS_Store
 .serena/
+
+__pycache__/
+
+dist/
+# Local musical DI/DG references; source hashes and analysis are tracked.
+docs/example/*.wav

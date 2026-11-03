@@ -170,3 +170,10 @@ Attack/Grunt use relative response fits to pedal captures 18–21, with flat
 reference 17. In 0.1.3 these filters precede the nonlinear engine to also shape
 saturation; this remains an empirical approximation of the switch circuits. Grunt Cut is provisional because its source
 capture had unreliable alignment. See [switch calibration](docs/PEDAL-SWITCH-CALIBRATION.md).
+
+## Free public release
+
+DarkBass is available free from https://mothproduction.hu/shop, without activation
+or a licence key. The shared GitHub pipeline builds notarized universal macOS
+installers and Defender-checked Windows x64 installers. Builds and manual
+publication are separate. See [release operations and verified runs](docs/RELEASE_PIPELINE.md).

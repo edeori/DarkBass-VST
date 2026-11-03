@@ -1,0 +1,85 @@
+#pragma once
+#include <juce_dsp/juce_dsp.h>
+#include "Distortion/DarkmatterEngine.h"
+#include "Distortion/WetLevelMatcher.h"
+#include <array>
+#include "ToneStack.h"
+
+// Full-band extraction of BASSMVRK's DARKMATTER processing path.
+// The engine and stereo-linked wet level matcher are unchanged imports.
+class DarkBassPreamp
+{
+public:
+    ToneStack toneStack;
+    void setParameters(float drive, float character, float blendValue, float levelDb)
+    {
+        for (auto& engine : engines) engine.setParameters(drive / 48.0, character);
+        blend.setTargetValue(blendValue);
+        level.setTargetValue(juce::Decibels::decibelsToGain(levelDb));
+    }
+    void prepare(const juce::dsp::ProcessSpec& spec)
+    {
+        oversampling = std::make_unique<juce::dsp::Oversampling<float>>(
+            spec.numChannels, 2, juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR, true, true);
+        oversampling->initProcessing(spec.maximumBlockSize);
+        for (auto& engine : engines) engine.prepare(spec.sampleRate * 4.0);
+        matcher.prepare(spec.sampleRate * 4.0);
+        toneStack.prepare(spec.sampleRate, (int) spec.numChannels);
+        blend.reset(spec.sampleRate * 4.0, 0.03);
+        level.reset(spec.sampleRate, 0.03);
+        dcCoefficient = (float) std::exp(-juce::MathConstants<double>::twoPi * 5.0 / spec.sampleRate);
+        reset();
+    }
+    void reset()
+    {
+        if (oversampling) oversampling->reset();
+        for (auto& engine : engines) engine.reset();
+        matcher.reset();
+        toneStack.reset();
+        blend.setCurrentAndTargetValue(blend.getTargetValue());
+        level.setCurrentAndTargetValue(level.getTargetValue());
+        previousInput.fill(0); previousOutput.fill(0);
+    }
+    int latency() const { return oversampling ? juce::roundToInt(oversampling->getLatencyInSamples()) : 0; }
+    void process(juce::AudioBuffer<float>& buffer)
+    {
+        juce::dsp::AudioBlock<float> block(buffer);
+        auto up = oversampling->processSamplesUp(block);
+        for (size_t n = 0; n < up.getNumSamples(); ++n)
+        {
+            std::array<float, 2> dry{}, wet{};
+            double dryPower = 0, wetPower = 0;
+            for (size_t ch = 0; ch < up.getNumChannels(); ++ch)
+            {
+                dry[ch] = up.getSample((int) ch, (int) n);
+                wet[ch] = engines[ch].processSample(dry[ch]);
+                dryPower += (double) dry[ch] * dry[ch];
+                wetPower += (double) wet[ch] * wet[ch];
+            }
+            const auto gain = matcher.process(dryPower / up.getNumChannels(), wetPower / up.getNumChannels());
+            const auto mix = blend.getNextValue();
+            for (size_t ch = 0; ch < up.getNumChannels(); ++ch)
+                up.setSample((int) ch, (int) n, dry[ch] + mix * (wet[ch] * gain - dry[ch]));
+        }
+        oversampling->processSamplesDown(block);
+        for (int n = 0; n < buffer.getNumSamples(); ++n)
+        {
+            toneStack.advance();
+            const auto gain = level.getNextValue();
+            for (int ch = 0; ch < buffer.getNumChannels(); ++ch)
+            {
+                const auto x = buffer.getSample(ch, n);
+                const auto y = x - previousInput[(size_t) ch] + dcCoefficient * previousOutput[(size_t) ch];
+                previousInput[(size_t) ch] = x; previousOutput[(size_t) ch] = y;
+                buffer.setSample(ch, n, toneStack.processSample(ch, y) * gain);
+            }
+        }
+    }
+private:
+    std::unique_ptr<juce::dsp::Oversampling<float>> oversampling;
+    std::array<bassmvrk::distortion::DarkmatterEngine, 2> engines;
+    bassmvrk::distortion::WetLevelMatcher matcher;
+    juce::SmoothedValue<float> blend{0.85f}, level{1.0f};
+    std::array<float, 2> previousInput{}, previousOutput{};
+    float dcCoefficient = 0;
+};

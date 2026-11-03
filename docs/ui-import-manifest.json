@@ -1,0 +1,22 @@
+{
+  "Source/UI/PedalFootswitchButton.h": {
+    "source": "/Users/mothproduction/Documents/VSCode/WITCHMVRK-VST/Source/UI/PedalFootswitchButton.h",
+    "sha256": "44d9f5bcb733298dbe72a37c7bfeefd73710c9d2e8a77cc51c6b39d81b76f577"
+  },
+  "Source/DSP/Biquad.h": {
+    "source": "/Users/mothproduction/Documents/VSCode/BASSMVRK-VST/Source/DSP/Biquad.h",
+    "sha256": "55c1233dee599fe46807b114fcb92f37da38b844afc26fbd6dc1dc5e701c92de"
+  },
+  "Source/Assets/footswitch.png": {
+    "source": "/Users/mothproduction/Documents/VSCode/WITCHMVRK-VST/Source/Assets/footswitch.png",
+    "sha256": "454b5b000bfe142cd8a9398164e58519a6e42bce74a0fc744579f568502ad446"
+  },
+  "Source/Assets/oxanium_bold.ttf": {
+    "source": "/Users/mothproduction/Documents/VSCode/WITCHMVRK-VST/Source/Assets/oxanium_bold.ttf",
+    "sha256": "138ed2c387567bf33e78492548faa488a05b44f8700abe38a4a2a0eec76b595e"
+  },
+  "Source/Assets/barlow_condensed_medium.ttf": {
+    "source": "/Users/mothproduction/Documents/VSCode/WITCHMVRK-VST/Source/Assets/barlow_condensed_medium.ttf",
+    "sha256": "262bd143292ce479ee0cd09a42b47ab173fca8e9c6eb5ed0b5c8a845bc371d17"
+  }
+}

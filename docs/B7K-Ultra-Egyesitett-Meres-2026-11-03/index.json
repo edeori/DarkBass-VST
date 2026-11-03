@@ -1,0 +1,613 @@
+{
+  "kind": "moth-consolidated-pedal-dataset",
+  "schemaVersion": 1,
+  "name": "B7K Ultra — egyesített mérés",
+  "createdUtc": "2026-11-03T20:51:46.599783+00:00",
+  "includedCaptureCount": 21,
+  "excludedCaptureCount": 0,
+  "measurements": [
+    {
+      "id": "01",
+      "title": "Tiszta-alapallapot",
+      "folder": "meresek/01-Tiszta-alapallapot",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "01",
+      "sourceWorkflowId": "19eac26ad52140728c5368530a58f653",
+      "sourceRevision": "b94727ae30754dcd9c450efb31c16146",
+      "capturedUtc": "2026-11-03T19:32:26Z",
+      "step": {
+        "id": "01",
+        "title": "Tiszta alapállapot ismétlése",
+        "mode": 2,
+        "settings": "Ellenőrizd és igazold vissza a pontos pedálváltozatot és a megadott profilt; eltérés esetén állj meg. PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Igazold vissza az összes állást.",
+        "reason": "A korábbi +13,99 dB szintkülönbség megismételhetőségének ellenőrzése.",
+        "expected": "A korábbi szint és korreláció közelében várható eredmény, de elfogadási tűrés még nincs meghatározva. Klippelés, bizonytalan illesztés vagy feltűnő eltérés esetén állj meg.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": []
+      },
+      "operatorPhysicalSettings": ".",
+      "calibrationFolder": "bypass-ellenorzesek/B01",
+      "referenceMeasurementId": null,
+      "review": null
+    },
+    {
+      "id": "02",
+      "title": "Bass-emeles",
+      "folder": "meresek/02-Bass-emeles",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "P01",
+      "sourceWorkflowId": "f845450eeb4b4c37bfd85992a91b0e17",
+      "sourceRevision": "49da3916701b4510afb5a8d2f434e61f",
+      "capturedUtc": "2026-11-03T20:30:19Z",
+      "step": {
+        "id": "P01",
+        "title": "Kizárt Bass-próba pótlása",
+        "mode": 2,
+        "settings": "TEENDŐ: Bass: ténylegesen fordítsd a potmétert 2 órára.\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass 2 óra; Low Mid közép; High Mid közép; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 9 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+        "reason": "Kizárólag a korábban kimaradt állás mérése. Mentett referencia: a korábbi 13 lépéses sor 03. pontja; nem készül új referenciafelvétel. A régi 02 pont kizárt, mert a Bass nem mozdult.",
+        "expected": "A mentett referencia és az új felvétel eltérését vizsgáljuk azonos referencia-pluginprofil mellett. Ez hardvervizsgálat, nem illesztett modellpontossági érték. A régi és új felvétel közti esetleges jelútdrift külön referenciaismétlés nélkül nem zárható ki.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": []
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nTEENDŐ: Bass: ténylegesen fordítsd a potmétert 2 órára.\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass 2 óra; Low Mid közép; High Mid közép; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 9 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+      "calibrationFolder": "bypass-ellenorzesek/B02",
+      "referenceMeasurementId": "03",
+      "review": null
+    },
+    {
+      "id": "03",
+      "title": "Bass-flat-referencia",
+      "folder": "meresek/03-Bass-flat-referencia",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "03",
+      "sourceWorkflowId": "19eac26ad52140728c5368530a58f653",
+      "sourceRevision": "b94727ae30754dcd9c450efb31c16146",
+      "capturedUtc": "2026-11-03T19:56:22Z",
+      "step": {
+        "id": "03",
+        "title": "Bass visszaállítása",
+        "mode": 2,
+        "settings": "PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Bass tér vissza középre; igazold vissza.",
+        "reason": "Az alapállapot visszaállíthatóságának ellenőrzése.",
+        "expected": "Az 01. lépéshez közeli eredmény várható. Ha a visszatérés eltérése összemérhető a Bass-változtatás hatásával, állj meg és tisztázd az ismételhetőséget.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": []
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nPREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Bass tér vissza középre; igazold vissza.",
+      "calibrationFolder": "bypass-ellenorzesek/B03",
+      "referenceMeasurementId": null,
+      "review": null
+    },
+    {
+      "id": "04",
+      "title": "Low-Mid-emeles-500Hz",
+      "folder": "meresek/04-Low-Mid-emeles-500Hz",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "04",
+      "sourceWorkflowId": "19eac26ad52140728c5368530a58f653",
+      "sourceRevision": "b94727ae30754dcd9c450efb31c16146",
+      "capturedUtc": "2026-11-03T19:56:59Z",
+      "step": {
+        "id": "04",
+        "title": "Low Mid emelés",
+        "mode": 2,
+        "settings": "PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Low Mid 2 óra; Bass, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Low Mid változik; igazold vissza.",
+        "reason": "Az alsó középsáv önálló hatásának vizsgálata.",
+        "expected": "A skaláris mutatók változása mérhető lehet, de a sávközép és a sávszélesség nem azonosítható. Klippelés vagy bizonytalan illesztés esetén állj meg.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": [
+          {
+            "name": "Low Mid",
+            "value": 0.65
+          }
+        ]
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nPREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Low Mid 2 óra; Bass, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Low Mid változik; igazold vissza.",
+      "calibrationFolder": "bypass-ellenorzesek/B03",
+      "referenceMeasurementId": null,
+      "review": null
+    },
+    {
+      "id": "05",
+      "title": "Low-Mid-250Hz",
+      "folder": "meresek/05-Low-Mid-250Hz",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "P02",
+      "sourceWorkflowId": "f845450eeb4b4c37bfd85992a91b0e17",
+      "sourceRevision": "49da3916701b4510afb5a8d2f434e61f",
+      "capturedUtc": "2026-11-03T20:30:56Z",
+      "step": {
+        "id": "P02",
+        "title": "Low Mid 250 Hz",
+        "mode": 2,
+        "settings": "TEENDŐ: Bass vissza középre; Low Mid 2 óra; Low Mid kapcsoló 250 Hz.\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass közép; Low Mid 2 óra; High Mid közép; Treble közép. Low Mid frekvencia 250 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 9 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+        "reason": "Kizárólag a korábban kimaradt állás mérése. Mentett referencia: a korábbi 13 lépéses sor 04. pontja; nem készül új referenciafelvétel.",
+        "expected": "A mentett referencia és az új felvétel eltérését vizsgáljuk azonos referencia-pluginprofil mellett. Ez hardvervizsgálat, nem illesztett modellpontossági érték. A régi és új felvétel közti esetleges jelútdrift külön referenciaismétlés nélkül nem zárható ki.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": [
+          {
+            "name": "Low Mid",
+            "value": 0.65
+          }
+        ]
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nTEENDŐ: Bass vissza középre; Low Mid 2 óra; Low Mid kapcsoló 250 Hz.\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass közép; Low Mid 2 óra; High Mid közép; Treble közép. Low Mid frekvencia 250 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 9 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+      "calibrationFolder": "bypass-ellenorzesek/B02",
+      "referenceMeasurementId": "04",
+      "review": null
+    },
+    {
+      "id": "06",
+      "title": "Low-Mid-1000Hz",
+      "folder": "meresek/06-Low-Mid-1000Hz",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "P03",
+      "sourceWorkflowId": "f845450eeb4b4c37bfd85992a91b0e17",
+      "sourceRevision": "49da3916701b4510afb5a8d2f434e61f",
+      "capturedUtc": "2026-11-03T20:31:17Z",
+      "step": {
+        "id": "P03",
+        "title": "Low Mid 1000 Hz",
+        "mode": 2,
+        "settings": "TEENDŐ: Csak a Low Mid kapcsolót állítsd 1000 Hz-re.\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass közép; Low Mid 2 óra; High Mid közép; Treble közép. Low Mid frekvencia 1000 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 9 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+        "reason": "Kizárólag a korábban kimaradt állás mérése. Mentett referencia: a korábbi 13 lépéses sor 04. pontja; nem készül új referenciafelvétel.",
+        "expected": "A mentett referencia és az új felvétel eltérését vizsgáljuk azonos referencia-pluginprofil mellett. Ez hardvervizsgálat, nem illesztett modellpontossági érték. A régi és új felvétel közti esetleges jelútdrift külön referenciaismétlés nélkül nem zárható ki.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": [
+          {
+            "name": "Low Mid",
+            "value": 0.65
+          }
+        ]
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nTEENDŐ: Csak a Low Mid kapcsolót állítsd 1000 Hz-re.\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass közép; Low Mid 2 óra; High Mid közép; Treble közép. Low Mid frekvencia 1000 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 9 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+      "calibrationFolder": "bypass-ellenorzesek/B02",
+      "referenceMeasurementId": "04",
+      "review": null
+    },
+    {
+      "id": "07",
+      "title": "Low-Mid-flat",
+      "folder": "meresek/07-Low-Mid-flat",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "05",
+      "sourceWorkflowId": "19eac26ad52140728c5368530a58f653",
+      "sourceRevision": "b94727ae30754dcd9c450efb31c16146",
+      "capturedUtc": "2026-11-03T19:57:32Z",
+      "step": {
+        "id": "05",
+        "title": "Low Mid visszaállítása",
+        "mode": 2,
+        "settings": "PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Low Mid tér vissza középre; igazold vissza.",
+        "reason": "Tiszta referencia visszaállítása a következő EQ-változtatás előtt.",
+        "expected": "Az 01. és 03. lépéssel összhangban lévő eredmény várható. Ha a referenciaszórás elfedi az előző változás hatását, állj meg.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": []
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nPREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Low Mid tér vissza középre; igazold vissza.",
+      "calibrationFolder": "bypass-ellenorzesek/B03",
+      "referenceMeasurementId": null,
+      "review": null
+    },
+    {
+      "id": "08",
+      "title": "High-Mid-emeles-1500Hz",
+      "folder": "meresek/08-High-Mid-emeles-1500Hz",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "06",
+      "sourceWorkflowId": "19eac26ad52140728c5368530a58f653",
+      "sourceRevision": "b94727ae30754dcd9c450efb31c16146",
+      "capturedUtc": "2026-11-03T19:57:51Z",
+      "step": {
+        "id": "06",
+        "title": "High Mid emelés",
+        "mode": 2,
+        "settings": "PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. High Mid 2 óra; Bass, Low Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a High Mid változik; igazold vissza.",
+        "reason": "A felső középsáv elkülönített vizsgálata.",
+        "expected": "RMS-, maradék- és korrelációváltozás lehetséges; frekvenciamenet-egyezés nem állapítható meg. Klippelés vagy bizonytalan illesztés esetén állj meg.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": [
+          {
+            "name": "High Mid",
+            "value": 0.65
+          }
+        ]
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nPREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. High Mid 2 óra; Bass, Low Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a High Mid változik; igazold vissza.",
+      "calibrationFolder": "bypass-ellenorzesek/B03",
+      "referenceMeasurementId": null,
+      "review": null
+    },
+    {
+      "id": "09",
+      "title": "High-Mid-750Hz",
+      "folder": "meresek/09-High-Mid-750Hz",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "P04",
+      "sourceWorkflowId": "f845450eeb4b4c37bfd85992a91b0e17",
+      "sourceRevision": "49da3916701b4510afb5a8d2f434e61f",
+      "capturedUtc": "2026-11-03T20:31:51Z",
+      "step": {
+        "id": "P04",
+        "title": "High Mid 750 Hz",
+        "mode": 2,
+        "settings": "TEENDŐ: Low Mid vissza középre és 500 Hz-re; High Mid 2 óra és 750 Hz.\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass közép; Low Mid közép; High Mid 2 óra; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 750 Hz. Blend maximum; Drive 9 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+        "reason": "Kizárólag a korábban kimaradt állás mérése. Mentett referencia: a korábbi 13 lépéses sor 06. pontja; nem készül új referenciafelvétel.",
+        "expected": "A mentett referencia és az új felvétel eltérését vizsgáljuk azonos referencia-pluginprofil mellett. Ez hardvervizsgálat, nem illesztett modellpontossági érték. A régi és új felvétel közti esetleges jelútdrift külön referenciaismétlés nélkül nem zárható ki.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": [
+          {
+            "name": "High Mid",
+            "value": 0.65
+          }
+        ]
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nTEENDŐ: Low Mid vissza középre és 500 Hz-re; High Mid 2 óra és 750 Hz.\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass közép; Low Mid közép; High Mid 2 óra; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 750 Hz. Blend maximum; Drive 9 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+      "calibrationFolder": "bypass-ellenorzesek/B02",
+      "referenceMeasurementId": "08",
+      "review": null
+    },
+    {
+      "id": "10",
+      "title": "High-Mid-3000Hz",
+      "folder": "meresek/10-High-Mid-3000Hz",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "P05",
+      "sourceWorkflowId": "f845450eeb4b4c37bfd85992a91b0e17",
+      "sourceRevision": "49da3916701b4510afb5a8d2f434e61f",
+      "capturedUtc": "2026-11-03T20:32:08Z",
+      "step": {
+        "id": "P05",
+        "title": "High Mid 3000 Hz",
+        "mode": 2,
+        "settings": "TEENDŐ: Csak a High Mid kapcsolót állítsd 3000 Hz-re.\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass közép; Low Mid közép; High Mid 2 óra; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 3000 Hz. Blend maximum; Drive 9 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+        "reason": "Kizárólag a korábban kimaradt állás mérése. Mentett referencia: a korábbi 13 lépéses sor 06. pontja; nem készül új referenciafelvétel.",
+        "expected": "A mentett referencia és az új felvétel eltérését vizsgáljuk azonos referencia-pluginprofil mellett. Ez hardvervizsgálat, nem illesztett modellpontossági érték. A régi és új felvétel közti esetleges jelútdrift külön referenciaismétlés nélkül nem zárható ki.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": [
+          {
+            "name": "High Mid",
+            "value": 0.65
+          }
+        ]
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nTEENDŐ: Csak a High Mid kapcsolót állítsd 3000 Hz-re.\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass közép; Low Mid közép; High Mid 2 óra; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 3000 Hz. Blend maximum; Drive 9 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+      "calibrationFolder": "bypass-ellenorzesek/B02",
+      "referenceMeasurementId": "08",
+      "review": null
+    },
+    {
+      "id": "11",
+      "title": "High-Mid-flat",
+      "folder": "meresek/11-High-Mid-flat",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "07",
+      "sourceWorkflowId": "19eac26ad52140728c5368530a58f653",
+      "sourceRevision": "b94727ae30754dcd9c450efb31c16146",
+      "capturedUtc": "2026-11-03T19:58:13Z",
+      "step": {
+        "id": "07",
+        "title": "High Mid visszaállítása",
+        "mode": 2,
+        "settings": "PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a High Mid tér vissza középre; igazold vissza.",
+        "reason": "Az egykezelőszerves összehasonlítás és az ismételhetőség fenntartása.",
+        "expected": "A korábbi tiszta alapállapotokhoz közeli eredmény várható. Érdemi elvándorlás esetén állj meg.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": []
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nPREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a High Mid tér vissza középre; igazold vissza.",
+      "calibrationFolder": "bypass-ellenorzesek/B03",
+      "referenceMeasurementId": null,
+      "review": null
+    },
+    {
+      "id": "12",
+      "title": "Treble-emeles",
+      "folder": "meresek/12-Treble-emeles",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "08",
+      "sourceWorkflowId": "19eac26ad52140728c5368530a58f653",
+      "sourceRevision": "b94727ae30754dcd9c450efb31c16146",
+      "capturedUtc": "2026-11-03T19:58:34Z",
+      "step": {
+        "id": "08",
+        "title": "Treble emelés",
+        "mode": 2,
+        "settings": "PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Treble 2 óra; Bass, Low Mid, High Mid középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Treble változik; igazold vissza.",
+        "reason": "A magas szabályzó önálló hatásának feltárása.",
+        "expected": "A mutatók változhatnak, de az 5 kHz-es karakterisztika nem igazolható. Klippelés vagy bizonytalan illesztés esetén állj meg.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": [
+          {
+            "name": "Treble",
+            "value": 0.65
+          }
+        ]
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nPREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Treble 2 óra; Bass, Low Mid, High Mid középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Treble változik; igazold vissza.",
+      "calibrationFolder": "bypass-ellenorzesek/B03",
+      "referenceMeasurementId": null,
+      "review": null
+    },
+    {
+      "id": "13",
+      "title": "Tiszta-zaroreferencia",
+      "folder": "meresek/13-Tiszta-zaroreferencia",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "09",
+      "sourceWorkflowId": "19eac26ad52140728c5368530a58f653",
+      "sourceRevision": "b94727ae30754dcd9c450efb31c16146",
+      "capturedUtc": "2026-11-03T19:58:52Z",
+      "step": {
+        "id": "09",
+        "title": "Tiszta EQ-kör záróreferenciája",
+        "mode": 2,
+        "settings": "PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Treble tér vissza középre; igazold vissza.",
+        "reason": "Stabil tiszta alap biztosítása a torzítás bekapcsolása előtt.",
+        "expected": "A tiszta alapállapotoknak összhangban kell maradniuk. Ha a szórás elfedi az EQ-hatásokat, ne folytasd a torzításos kört.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": []
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nPREAMP / EQ BEKAPCSOLVA; TORZÍTÁS KIKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Treble tér vissza középre; igazold vissza.",
+      "calibrationFolder": "bypass-ellenorzesek/B03",
+      "referenceMeasurementId": null,
+      "review": null
+    },
+    {
+      "id": "14",
+      "title": "Distortion-kis-Drive",
+      "folder": "meresek/14-Distortion-kis-Drive",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "10",
+      "sourceWorkflowId": "19eac26ad52140728c5368530a58f653",
+      "sourceRevision": "b94727ae30754dcd9c450efb31c16146",
+      "capturedUtc": "2026-11-03T19:59:57Z",
+      "step": {
+        "id": "10",
+        "title": "Torzítás bekapcsolása kis Drive mellett",
+        "mode": 3,
+        "settings": "PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a torzítás kapcsolója változik; igazold vissza.",
+        "reason": "A torzított ág bekapcsolásának elkülönítése a Drive változtatásától.",
+        "expected": "Szint- és korrelációváltozás lehetséges. Változatlan eredmény nem bizonyít hibát: a próbajel lehet túl halk érdemi telítéshez. Klippelés vagy bizonytalan illesztés esetén állj meg.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": []
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nPREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 9 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a torzítás kapcsolója változik; igazold vissza.",
+      "calibrationFolder": "bypass-ellenorzesek/B03",
+      "referenceMeasurementId": null,
+      "review": null
+    },
+    {
+      "id": "15",
+      "title": "Drive-emeles",
+      "folder": "meresek/15-Drive-emeles",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "11",
+      "sourceWorkflowId": "19eac26ad52140728c5368530a58f653",
+      "sourceRevision": "b94727ae30754dcd9c450efb31c16146",
+      "capturedUtc": "2026-11-03T20:00:17Z",
+      "step": {
+        "id": "11",
+        "title": "Drive növelése",
+        "mode": 3,
+        "settings": "PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 12 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Drive változik; igazold vissza.",
+        "reason": "A Drive érzékenységének vizsgálata rögzített bemenőszinten.",
+        "expected": "Szint- vagy maradékváltozás jelentkezhet, de ebből THD nem számítható. Ha nincs elkülöníthető változás, jegyezd fel a próbajel korlátját; klippelés vagy bizonytalan illesztés esetén állj meg.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": [
+          {
+            "name": "Drive",
+            "value": 0.5
+          }
+        ]
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nPREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 12 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Drive változik; igazold vissza.",
+      "calibrationFolder": "bypass-ellenorzesek/B03",
+      "referenceMeasurementId": null,
+      "review": null
+    },
+    {
+      "id": "16",
+      "title": "Blend-kozep",
+      "folder": "meresek/16-Blend-kozep",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "12",
+      "sourceWorkflowId": "19eac26ad52140728c5368530a58f653",
+      "sourceRevision": "b94727ae30754dcd9c450efb31c16146",
+      "capturedUtc": "2026-11-03T20:00:42Z",
+      "step": {
+        "id": "12",
+        "title": "Blend középállás",
+        "mode": 3,
+        "settings": "PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend középállás; Drive 12 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Blend változik; igazold vissza.",
+        "reason": "A tiszta és torzított ág keverésének feltárása változatlan Drive mellett.",
+        "expected": "A szint és korreláció változhat; a fizikai középállás nem bizonyítottan azonos a plugin 0,5 értékével vagy azonos arányú keveréssel. Klippelés vagy bizonytalan illesztés esetén állj meg.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": [
+          {
+            "name": "Drive",
+            "value": 0.5
+          },
+          {
+            "name": "Blend",
+            "value": 0.5
+          }
+        ]
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nPREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend középállás; Drive 12 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Blend változik; igazold vissza.",
+      "calibrationFolder": "bypass-ellenorzesek/B03",
+      "referenceMeasurementId": null,
+      "review": null
+    },
+    {
+      "id": "17",
+      "title": "Blend-max-torzitott-referencia",
+      "folder": "meresek/17-Blend-max-torzitott-referencia",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "13",
+      "sourceWorkflowId": "19eac26ad52140728c5368530a58f653",
+      "sourceRevision": "b94727ae30754dcd9c450efb31c16146",
+      "capturedUtc": "2026-11-03T20:01:10Z",
+      "step": {
+        "id": "13",
+        "title": "Blend visszaállítása és torzított ismétlés",
+        "mode": 3,
+        "settings": "PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 12 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Blend tér vissza maximumra; igazold vissza.",
+        "reason": "A Blend-hatás visszafordíthatóságának és a torzított állapot ismételhetőségének ellenőrzése.",
+        "expected": "A 11. lépéshez közeli eredmény várható. Ha az ismétlési eltérés összemérhető a Blend hatásával, annak nagysága nem tekinthető megbízhatóan meghatározottnak. Klippelés vagy bizonytalan illesztés esetén állj meg.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": [
+          {
+            "name": "Drive",
+            "value": 0.5
+          }
+        ]
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nPREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass, Low Mid, High Mid, Treble középállás; Low Mid frekvencia 500 Hz; High Mid frekvencia 1,5 kHz; Blend maximum; Drive 12 óra; Level középállás; Master 9 óra; Attack FLAT; Grunt FLAT. Scarlett/DACCAPO gain és routing változatlan. Csak a Blend tér vissza maximumra; igazold vissza.",
+      "calibrationFolder": "bypass-ellenorzesek/B03",
+      "referenceMeasurementId": null,
+      "review": null
+    },
+    {
+      "id": "18",
+      "title": "Attack-lejto",
+      "folder": "meresek/18-Attack-lejto",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "P06",
+      "sourceWorkflowId": "f845450eeb4b4c37bfd85992a91b0e17",
+      "sourceRevision": "49da3916701b4510afb5a8d2f434e61f",
+      "capturedUtc": "2026-11-03T20:32:46Z",
+      "step": {
+        "id": "P06",
+        "title": "Attack ellenőrzött lejtő jellel jelölt állás (↘)",
+        "mode": 3,
+        "settings": "TEENDŐ: High Mid vissza középre és 1500 Hz-re; torzítás BE; Drive 12 óra; Attack: lejtő jelhez (↘).\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass közép; Low Mid közép; High Mid közép; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 12 óra; Level közép; Master 9 óra. Attack: balról jobbra lejtő jel (↘); Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+        "reason": "Kizárólag a korábban kimaradt állás mérése. Mentett referencia: a korábbi 13 lépéses sor 13. pontja; nem készül új referenciafelvétel.",
+        "expected": "A mentett referencia és az új felvétel eltérését vizsgáljuk azonos referencia-pluginprofil mellett. Ez hardvervizsgálat, nem illesztett modellpontossági érték. A régi és új felvétel közti esetleges jelútdrift külön referenciaismétlés nélkül nem zárható ki.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": [
+          {
+            "name": "Drive",
+            "value": 0.5
+          }
+        ]
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nTEENDŐ: High Mid vissza középre és 1500 Hz-re; torzítás BE; Drive 12 óra; Attack: lejtő jelhez (↘).\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass közép; Low Mid közép; High Mid közép; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 12 óra; Level közép; Master 9 óra. Attack: balról jobbra lejtő jel (↘); Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+      "calibrationFolder": "bypass-ellenorzesek/B02",
+      "referenceMeasurementId": "17",
+      "review": null
+    },
+    {
+      "id": "19",
+      "title": "Attack-emelkedo",
+      "folder": "meresek/19-Attack-emelkedo",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "P07",
+      "sourceWorkflowId": "f845450eeb4b4c37bfd85992a91b0e17",
+      "sourceRevision": "49da3916701b4510afb5a8d2f434e61f",
+      "capturedUtc": "2026-11-03T20:33:12Z",
+      "step": {
+        "id": "P07",
+        "title": "Attack ellenőrzött emelkedő jellel jelölt állás (↗)",
+        "mode": 3,
+        "settings": "TEENDŐ: Csak az Attack kapcsolót állítsd az emelkedő jelhez (↗).\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass közép; Low Mid közép; High Mid közép; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 12 óra; Level közép; Master 9 óra. Attack: balról jobbra emelkedő jel (↗); Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+        "reason": "Kizárólag a korábban kimaradt állás mérése. Mentett referencia: a korábbi 13 lépéses sor 13. pontja; nem készül új referenciafelvétel.",
+        "expected": "A mentett referencia és az új felvétel eltérését vizsgáljuk azonos referencia-pluginprofil mellett. Ez hardvervizsgálat, nem illesztett modellpontossági érték. A régi és új felvétel közti esetleges jelútdrift külön referenciaismétlés nélkül nem zárható ki.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": [
+          {
+            "name": "Drive",
+            "value": 0.5
+          }
+        ]
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nTEENDŐ: Csak az Attack kapcsolót állítsd az emelkedő jelhez (↗).\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass közép; Low Mid közép; High Mid közép; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 12 óra; Level közép; Master 9 óra. Attack: balról jobbra emelkedő jel (↗); Grunt: FLAT. Scarlett/DACCAPO és kábelezés változatlan.",
+      "calibrationFolder": "bypass-ellenorzesek/B02",
+      "referenceMeasurementId": "17",
+      "review": null
+    },
+    {
+      "id": "20",
+      "title": "Grunt-lejto",
+      "folder": "meresek/20-Grunt-lejto",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "P08",
+      "sourceWorkflowId": "f845450eeb4b4c37bfd85992a91b0e17",
+      "sourceRevision": "49da3916701b4510afb5a8d2f434e61f",
+      "capturedUtc": "2026-11-03T20:34:14Z",
+      "step": {
+        "id": "P08",
+        "title": "Grunt ellenőrzött lejtő jellel jelölt állás (↘)",
+        "mode": 3,
+        "settings": "TEENDŐ: Attack vissza FLAT-ra; Grunt: lejtő jelhez (↘).\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass közép; Low Mid közép; High Mid közép; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 12 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: balról jobbra lejtő jel (↘). Scarlett/DACCAPO és kábelezés változatlan.",
+        "reason": "Kizárólag a korábban kimaradt állás mérése. Mentett referencia: a korábbi 13 lépéses sor 13. pontja; nem készül új referenciafelvétel.",
+        "expected": "A mentett referencia és az új felvétel eltérését vizsgáljuk azonos referencia-pluginprofil mellett. Ez hardvervizsgálat, nem illesztett modellpontossági érték. A régi és új felvétel közti esetleges jelútdrift külön referenciaismétlés nélkül nem zárható ki.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": [
+          {
+            "name": "Drive",
+            "value": 0.5
+          }
+        ]
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nTEENDŐ: Attack vissza FLAT-ra; Grunt: lejtő jelhez (↘).\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass közép; Low Mid közép; High Mid közép; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 12 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: balról jobbra lejtő jel (↘). Scarlett/DACCAPO és kábelezés változatlan.",
+      "calibrationFolder": "bypass-ellenorzesek/B02",
+      "referenceMeasurementId": "17",
+      "review": null
+    },
+    {
+      "id": "21",
+      "title": "Grunt-emelkedo",
+      "folder": "meresek/21-Grunt-emelkedo",
+      "status": "included",
+      "requestedSettingsEvidence": true,
+      "sourceStepId": "P09",
+      "sourceWorkflowId": "f845450eeb4b4c37bfd85992a91b0e17",
+      "sourceRevision": "49da3916701b4510afb5a8d2f434e61f",
+      "capturedUtc": "2026-11-03T20:34:28Z",
+      "step": {
+        "id": "P09",
+        "title": "Grunt ellenőrzött emelkedő jellel jelölt állás (↗)",
+        "mode": 3,
+        "settings": "TEENDŐ: Csak a Grunt kapcsolót állítsd az emelkedő jelhez (↗).\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass közép; Low Mid közép; High Mid közép; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 12 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: balról jobbra emelkedő jel (↗). Scarlett/DACCAPO és kábelezés változatlan.",
+        "reason": "Kizárólag a korábban kimaradt állás mérése. Mentett referencia: a korábbi 13 lépéses sor 13. pontja; nem készül új referenciafelvétel.",
+        "expected": "A mentett referencia és az új felvétel eltérését vizsgáljuk azonos referencia-pluginprofil mellett. Ez hardvervizsgálat, nem illesztett modellpontossági érték. A régi és új felvétel közti esetleges jelútdrift külön referenciaismétlés nélkül nem zárható ki.",
+        "stimulus": "guarded_noise_2.6s_-36dBFS",
+        "parameters": [
+          {
+            "name": "Drive",
+            "value": 0.5
+          }
+        ]
+      },
+      "operatorPhysicalSettings": "A kezelő visszaigazolta: pontosan a kért pedálállások, eltérés nélkül.\nTEENDŐ: Csak a Grunt kapcsolót állítsd az emelkedő jelhez (↗).\nTELJES ÁLLAPOT: PREAMP / EQ BEKAPCSOLVA; TORZÍTÁS BEKAPCSOLVA. Bass közép; Low Mid közép; High Mid közép; Treble közép. Low Mid frekvencia 500 Hz; High Mid frekvencia 1500 Hz. Blend maximum; Drive 12 óra; Level közép; Master 9 óra. Attack: FLAT; Grunt: balról jobbra emelkedő jel (↗). Scarlett/DACCAPO és kábelezés változatlan.",
+      "calibrationFolder": "bypass-ellenorzesek/B02",
+      "referenceMeasurementId": "17",
+      "review": null
+    }
+  ],
+  "excludedMeasurements": [],
+  "sourceExportName": "codex-handoff-20261103T204545Z-7f7f22e6abc24082b593cf80ca63f63b",
+  "physicalAcquisitionRuns": 2,
+  "ordering": "logical, not chronological"
+}

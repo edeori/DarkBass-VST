@@ -1,0 +1,53 @@
+{
+  "retrieved_on": "2026-10-09",
+  "purpose": "Research references; not verified factory B7K Ultra circuit documentation.",
+  "files": [
+    {
+      "file": "black-mirror-vii-building-docs.pdf",
+      "url": "https://pcbguitarmania.com/wp-content/uploads/2021/07/Black-Mirror-VII-Building-Docs-3.pdf",
+      "bytes": 519377,
+      "sha256": "3b98f9a2b316b097ade0b205a773b5e3a24afb778c8765517a26df88a5a19600",
+      "pages": 7
+    },
+    {
+      "file": "aion-maelstrom-documentation.pdf",
+      "url": "https://aionfx.com/app/files/docs/maelstrom_documentation.pdf",
+      "bytes": 444213,
+      "sha256": "bb10f2e440d878aa43b61a3c12459367b87b438850209aee74671990c3dfde08",
+      "pages": 12
+    },
+    {
+      "file": "obsidian-primary-bom-and-schematic.pdf",
+      "url": "https://raw.githubusercontent.com/tehguitarist/Obsidian-B7000/main/schematics/Primary%20BOM%20and%20schematic.pdf",
+      "bytes": 508029,
+      "sha256": "2f6a25094421a73d9b8869cc2ca966bb125e175fc0f94a5cd302fbf8fa48894b",
+      "pages": 4
+    },
+    {
+      "file": "obsidian-backup-schematic.pdf",
+      "url": "https://raw.githubusercontent.com/tehguitarist/Obsidian-B7000/main/schematics/Backup-Schematic%20for%20node%20triple%20checking%20only%20(different%20component%20labels).pdf",
+      "bytes": 125774,
+      "sha256": "ce4634c91b8350c659e24059587aa081da6c39e843df2658b0541a694c5b3598",
+      "pages": 1
+    },
+    {
+      "file": "obsidian-circuit-notes.txt",
+      "url": "https://raw.githubusercontent.com/tehguitarist/Obsidian-B7000/main/.claude/rules/circuit.md",
+      "bytes": 70320,
+      "sha256": "6c70be6f6d081cfaaf83dbc6090072e5171f923f1801b7bcb58c30028e42fe21"
+    },
+    {
+      "file": "obsidian-project-notes.txt",
+      "url": "https://raw.githubusercontent.com/tehguitarist/Obsidian-B7000/main/CLAUDE.md",
+      "bytes": 6321,
+      "sha256": "3b056e9ee6dca5c9023ececfa723a8420dbeb8c19ae4dc7287842600385d0947"
+    },
+    {
+      "file": "darkglass-b7k-ultra-v2-manual.pdf",
+      "url": "https://images.equipboard.com/uploads/item/manual/89539/darkglass-electronics-microtubes-b7k-ultra-v2-the-squid-manual.pdf",
+      "bytes": 3270481,
+      "sha256": "70adef9b12a556ee0a699a4868b2f06ed04957003b30dc24e6524a81352346b0",
+      "pages": 4
+    }
+  ]
+}

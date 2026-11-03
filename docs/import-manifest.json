@@ -1,0 +1,21 @@
+{
+  "source": "/Users/mothproduction/Documents/VSCode/BASSMVRK-VST",
+  "head": "e990b4ac2ab9ca917862eebcffd84b04500177fe",
+  "snapshot": "working tree including uncommitted changes",
+  "files": {
+    "Source/DSP/Distortion/DarkmatterEngine.h": "a50fc04f5c684ba19807cf1e3582cdf369fbe1cb11b457fb7fe84600d067e00e",
+    "Source/DSP/Distortion/EngineSupport.h": "dab884c1f0b4111a7926c8974c903ca412b75b7729603169f1d92321962761a6",
+    "Source/DSP/Distortion/WetLevelMatcher.h": "1624c10e5f36dd11d5b9e94135b520c06d41d8b74c07b00bb386470963a2084f",
+    "Tools/Analysis/b7k_clone_mna.py": "46b0eb84c62718c66dcbe0ea8d15e678a33b24e68a7170801d16c60051c18d1f",
+    "docs/reference/b7k-ultra/README.md": "604d78f046f7e74824484cb877ffa77d26e6173085ec7554b931829e995c0797",
+    "docs/reference/b7k-ultra/aion-maelstrom-documentation.pdf": "bb10f2e440d878aa43b61a3c12459367b87b438850209aee74671990c3dfde08",
+    "docs/reference/b7k-ultra/black-mirror-vii-building-docs.pdf": "3b98f9a2b316b097ade0b205a773b5e3a24afb778c8765517a26df88a5a19600",
+    "docs/reference/b7k-ultra/darkglass-b7k-ultra-v2-manual.pdf": "70adef9b12a556ee0a699a4868b2f06ed04957003b30dc24e6524a81352346b0",
+    "docs/reference/b7k-ultra/obsidian-backup-schematic.pdf": "ce4634c91b8350c659e24059587aa081da6c39e843df2658b0541a694c5b3598",
+    "docs/reference/b7k-ultra/obsidian-circuit-notes.txt": "6c70be6f6d081cfaaf83dbc6090072e5171f923f1801b7bcb58c30028e42fe21",
+    "docs/reference/b7k-ultra/obsidian-primary-bom-and-schematic.pdf": "2f6a25094421a73d9b8869cc2ca966bb125e175fc0f94a5cd302fbf8fa48894b",
+    "docs/reference/b7k-ultra/obsidian-project-notes.txt": "3b056e9ee6dca5c9023ececfa723a8420dbeb8c19ae4dc7287842600385d0947",
+    "docs/reference/b7k-ultra/sources.json": "92d8a937f46fc3274d9af5837559486cb028afb26c05044514fc302cd5299397",
+    "docs/reference/b7k-ultra/verification.md": "1a576daddacf1a9ebf2106bd7edbedc9c0d858d7aa630ee2556ceed0138be5a0"
+  }
+}

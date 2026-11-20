@@ -14,6 +14,18 @@ set(plugin_formats VST3 Standalone)
 if(APPLE)
     list(APPEND plugin_formats AU)
 endif()
+option(DARKBASS_BUILD_AAX "Build the AAX Native plugin (requires the Avid AAX SDK)" OFF)
+set(DARKBASS_AAX_SDK_PATH "" CACHE PATH "Path to the extracted Avid AAX SDK")
+if(DARKBASS_BUILD_AAX)
+    if(NOT APPLE AND NOT WIN32)
+        message(FATAL_ERROR "DarkBass AAX builds require macOS or Windows")
+    endif()
+    if(NOT DARKBASS_AAX_SDK_PATH)
+        message(FATAL_ERROR "Set DARKBASS_AAX_SDK_PATH to the extracted Avid AAX SDK directory")
+    endif()
+    juce_set_aax_sdk_path("${DARKBASS_AAX_SDK_PATH}")
+    list(APPEND plugin_formats AAX)
+endif()
 juce_add_plugin(DarkBass
     COMPANY_NAME "Moth Production"
     BUNDLE_ID "com.mothproduction.darkbass"
@@ -24,6 +36,7 @@ juce_add_plugin(DarkBass
     IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE NEEDS_MIDI_OUTPUT FALSE
     COPY_PLUGIN_AFTER_BUILD FALSE
     VST3_CATEGORIES Fx Distortion
+    AAX_CATEGORY Harmonic
     MICROPHONE_PERMISSION_ENABLED TRUE
     MICROPHONE_PERMISSION_TEXT "DarkBass needs audio input access to process your instrument.")
 juce_add_binary_data(DarkBassAssets HEADER_NAME DarkBassAssets.h NAMESPACE DarkBassAssets SOURCES

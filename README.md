@@ -32,6 +32,29 @@ a local development build, not a signed/notarized distribution installer.
 
 Direct CMake builds remain available with `-DDARKBASS_JUCE_PATH=...` if needed.
 
+### Optional AAX Native build
+
+AAX is disabled by default. On macOS or Windows, extract the Avid AAX SDK
+outside this repository, then configure a separate build directory:
+
+```sh
+cmake -S . -B build/cmake/aax -DCMAKE_BUILD_TYPE=Release \
+  -DDARKBASS_BUILD_AAX=ON \
+  -DDARKBASS_AAX_SDK_PATH="/absolute/path/to/aax-sdk-2-10-0" \
+  -DDARKBASS_BUILD_TESTS=OFF
+cmake --build build/cmake/aax --config Release --target DarkBass_AAX --parallel 4
+```
+
+The bundle is generated at
+`build/cmake/aax/DarkBass_artefacts/Release/AAX/DarkBass.aaxplugin`.
+This direct CMake workflow does not install or package it. The existing
+`build.sh` and release installers do not yet stage AAX builds.
+Unsigned AAX builds require a developer build of Pro Tools; distribution to
+normal Pro Tools installations requires PACE signing in addition to the
+platform's signing requirements. Test loading, mono/stereo processing,
+automation, session recall, bypass and latency compensation in Pro Tools
+before distribution.
+
 ## Controls and UI
 
 `DarkBassAudioProcessor::getValueTreeState()` exposes automatable, saved parameters

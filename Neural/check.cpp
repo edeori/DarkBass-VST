@@ -4,50 +4,63 @@
 #include <fstream>
 #include <iostream>
 
+using Params = std::array<float, std::size(controls)>;
 int main() {
-  for (float neural : {0.f, 1.f})
-    for (int i = 0; i < 16; ++i) {
-      Voice voice;
-      voice.prepare(48000);
-      std::array<float, 5> p{1, i / 15.f, neural, 1, .5f};
-      voice.setControls(p);
-      assert(voice.process(0) == 0);
-      float energy = 0;
-      for (int n = 0; n < 512; n++) {
-        float s = voice.process(n == 0 ? .01f : 0);
-        assert(std::isfinite(s));
-        energy += s * s;
-        if (n >= 256)
-          assert(s == 0);
-      }
-      assert(energy > 1e-10);
-      voice.reset();
-      assert(voice.process(0) == 0);
+  Params p{};
+  for (int j = 0; j < 13; j++)
+    p[j] = controls[j].initial;
+  p[12] = 0;
+  auto clean = db::features(p);
+  for (int i : {0, 1, 2, 10, 11}) {
+    auto q = p;
+    q[i] = 0;
+    assert(db::features(q) == clean);
+  }
+  p[12] = 1;
+  for (int j = 0; j < 8; j++) {
+    auto q = p;
+    for (int k = 0; k < 1000; k++) {
+      q[j] = k * .001f;
+      auto left = db::features(q);
+      q[j] = (k + 1) * .001f;
+      auto right = db::features(q);
+      for (int l = 0; l < 16; l++)
+        assert(std::abs(left[l] - right[l]) < .006f);
     }
+  }
   for (double rate : {44100., 48000., 88200., 96000., 192000.}) {
     Voice voice;
     voice.prepare(rate);
-    for (int n = 0; n < 5000; n++) {
-      if (n % 43 == 0)
-        voice.setControls(
-            std::array<float, 5>{.5f, (n % 16) / 15.f, float(n % 2), 1, .5f});
-      assert(std::isfinite(voice.process(std::sin(n * .017f))));
+    float energy = 0;
+    for (int n = 0; n < 20000; n++) {
+      if (n % 43 == 0) {
+        for (int i = 0; i < 13; i++)
+          p[i] = float((n * (i + 7)) % 101) / 100;
+        voice.setControls(p);
+      }
+      float out = voice.process(std::sin(n * .017f));
+      assert(std::isfinite(out));
+      energy += out * out;
     }
+    assert(energy > 0);
+    voice.reset();
+    assert(voice.process(0) == 0);
   }
   if (auto file = std::getenv("DARKBASS_PARITY")) {
     std::ifstream in(file, std::ios::binary);
     std::array<db::Kernel, 16> net;
-    for (int i = 0; i < 16; i++)
-      net[i].setControls(std::array<float, 5>{1, i / 15.f, 1, 1, .5f});
+    for (auto &k : net) {
+      in.read(reinterpret_cast<char *>(p.data()), sizeof(p));
+      k.setControls(p);
+    }
     float row[17], error = 0;
     int frames = 0;
     while (in.read(reinterpret_cast<char *>(row), sizeof(row))) {
       for (int i = 0; i < 16; i++)
         error = std::max(error, std::abs(net[i].process(row[0]) - row[i + 1]));
-      ++frames;
+      frames++;
     }
-    std::cout << "Frames " << frames << " max absolute error " << error
-              << std::endl;
-    assert(frames == 124060 && error < 1.e-6f);
+    std::cout << frames << " frames, max error " << error << std::endl;
+    assert(frames == 124060 && error < 1e-6f);
   }
 }

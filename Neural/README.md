@@ -1,50 +1,51 @@
-# DarkBass Neural 0.1.0
+# DarkBass Neural 0.2.0
 
-A prototípus a fizikai pedál 16 rögzített állását modellezi a teljes mérőlánccal együtt. Az eredeti DarkBass plugin kimenetét nem használtuk tanításhoz. A mérésből a potméterek köztes állásai és a különböző játékdinamikákra adott válasz még nem következnek megbízhatóan.
+A natív pedál a JUCE DarkBass eredeti grafikáját, kezelőit, tartományait és alapértékeit használja. A 0.1.0 kísérleti Capture vezérlőjét megszüntettük. A régi kísérleti állapotok és automatizálások nem kompatibilisek. Az eredeti JUCE termék külön marad.
 
-![A natív szerkesztő](Editor.png)
+![A natív VST3 szerkesztője](Editor.png)
 
-## Kipróbálás
+## Működés
 
-A **Capture** választja ki a mért állást. A **Neural** bekapcsolva a neurális korrekcióval tanított modellt használja, kikapcsolva az önálló lineáris FIR szűrőt. Ugyanazon a bemeneten érdemes összehasonlítani őket. A **Mix** a plugin száraz és feldolgozott jelének aránya. A pedál Blend állása a profil része.
+A 8 potit húzással, a 4 háromállású kapcsolót kattintással vagy vízszintes húzással lehet állítani. A Distortion kiiktatja a torzító ágat, az Engage a teljes pedált kapcsolja. Középre állított Mid potinál a hozzá tartozó frekvenciaváltás hatástalan.
 
-Az **Input Pad** alapértéke −24 dB, a kimenet automatikusan kompenzálja. A modell a csillapítás után ±0,015849 értékre korlátozza a bemenetet, ezért erősebb DI-nél torzíthat. A mérőjel reprodukálásához 48 kHz, 0 dB pad, 100% Mix és 0 dB Output kell.
+A [21 fizikai felvételből](../docs/B7K-Ultra-Egyesitett-Meres-2026-11-03/) 16 eltérő állás áll rendelkezésre. A 01, 03, 07 és 11 a tiszta referencia átlagát adja, a 13 és 17 ismétlési próba. A 01 kézi bejegyzése egy pont, ennél a visszaigazolt kért állást vettük alapul. A 9 és 2 órás állást 20 és 70 százalékként közelítjük.
 
-## Adatok és korlátok
+A tanítás közös, 48 mintás memóriájú, 24 tanh neuronos hálót és 256 együtthatós FIR ágat illeszt. A kezelők függvényében változnak mindkét ág kimeneti súlyai. A futó plugin egyetlen jelfeldolgozást végez, az együtthatókat 10 ms alatt simítja át. A modell 48 kHz-en dolgozik, más mintavételnél a motor konvertál. A C++ futtatáshoz nincs szükség Pythonra.
 
-A [21 eredeti felvétel](../docs/B7K-Ultra-Egyesitett-Meres-2026-11-03/) mindegyikében ugyanaz a 12 000 mintás zaj kétszer szerepel, −36 dBFS szinten. A 2,6 másodperces fájlban csak 0,25 másodperc az egyedi aktív jel. A fizikai válasz igazítása 740 minta. A jel és a csend RMS-szintje közti különbség csak 8,94–23,44 dB. A 01 kézi bejegyzése egy pont, ennél a profilnál a kért beállításra támaszkodunk.
+A Drive × Blend, Blend × Attack, Blend × Grunt és Mid × frekvencia összefüggést a kód előre megadja, a hozzájuk tartozó hangváltozást a modell illeszti. A 16 állás 16 tagot határoz meg, ezért további kölcsönhatások automatikus felismerését ez az adatkészlet nem igazolja. A Blend görbületét egyetlen középső pont határozza meg. A teszt idejére ezt a tagot elhagyjuk.
 
-A 01, 03, 07 és 11 a középre állított tiszta hang ismétlései. A 13 és 17 külön ellenőrző ismétlés. A tanítás mindkét zajismétlés azonos időablakát használja. Az első zajon a tanítás [24512, 31500), a validáció [32012, 33500), a teszt [34012, 35800) mintákon fut. Az ismétlés eltolása 48 000 minta. Az 512 mintás szünet meghaladja a szűrő memóriáját. A teszt ugyanabból a mérőjelből származik, a basszusgitáros ellenőrzés még hiányzik.
+- A Character virtuális hangszínszabályzó az Attack két szélső válaszának különbségét használja. A Level digitális erősítés.
+- A 20–50 százalékon kívüli Drive, az EQ-vágások, a nagy emelések és a nem mért együttes beállítások becslések.
+- A gerjesztés −36 dBFS, a mérési lánc késleltetéséből 740 mintát távolítottunk el. A mérés tartalmazza a konverter és a reamp hatását. A ±0,015849 feletti jelre a prototípus lágy telítést alkalmaz, ezért erősebb DI-nél különösen fontos a fizikai visszamérés.
 
-A 256 együtthatós FIR mellett a hibrid modell 48 bemeneti mintát, 24 közös tanh neuront és profilonként külön kimenetet használ. A validáció alapján a 30. tanítási kör súlyai kerültek a C++ kódba. A futtatáshoz nem kell Python.
+## Kihagyott teljes állások
 
-Az ESR a négyzetes hibaösszeg és a referencia energiájának hányadosa. Kisebb érték a jobb. A [részletes eredmények](metrics.json) alapján csak a 15 és 18 javult.
+Minden sorhoz önálló újratanítás készült a kérdéses állás teljes elhagyásával. Az ESR a négyzetes hibaösszeg osztva a referencia energiájával. Kisebb érték a jobb. A szomszédos összehasonlításhoz a 250 Hz, 750 Hz és Blend 100% állás modellkimenete szolgált. A két frekvenciaváltónál a két külső állás átlagát használtuk a hiányzó közép becslésére. A Blend próbán a tiszta és a teljesen torzított ág egyenlő súlyú. A bekapcsolt torzítás 0%-os Blend állásáról nincs külön mérés.
 
-| Profil | FIR | Hibrid |
-| --- | ---: | ---: |
-| 16 állás átlaga | 0,05126 | 0,05202 |
-| 15 Drive 12 | 0,03005 | 0,02981 |
-| 18 Attack Down | 0,04766 | 0,04741 |
+| Kihagyott beállítás | Szomszéd | FIR-becslés | Neurális hibrid |
+|---|---:|---:|---:|
+| Lo Mid 500 Hz | 0,02711 | 0,02984 | 0,03023 |
+| Hi Mid 1,5 kHz | 0,07700 | 0,04350 | 0,04457 |
+| Blend 50% | 0,39498 | 0,02176 | 0,02168 |
 
-## Következő fizikai mérés
+A [mért hibák](metrics.json) alapján a Blend és a Hi Mid becsülhető a választott szomszédnál pontosabban. A neurális korrekció előnye a FIR-hez képest nem meggyőző. Az összes állást felhasználó modell időablakos tesztjén a FIR átlagos ESR értéke 0,05126, a hibridé 0,05222.
 
-1. Rögzítsük az interfész és a reamp erősítését, a bypass jelutat, a zajszintet és a tényleges kezelőállásokat. Tartsuk meg a nyers és az igazított jeleket, a kalibrációt és az időeltolást.
-2. Első körben mérjük újra a két legnagyobb hibájú állást, a 14 Drive 9 és a 21 Grunt Up profilt. Kontrollként ismételjük meg a 01 Clean és 15 Drive 12 állást az elején és a végén is.
-3. Mindegyiknél használjunk halk, közepes és erős kalibrált bemenetet, több különböző hosszú zajjelet, tranzienseket és saját basszus DI-t. Ellenőrizzük a túlvezérlést a konvertereken. Egész felvételeket különítsünk el validálásra és tesztre.
-4. A folytonos modellhez mérjük végig a Drive és Blend kombinációit, EQ-vágásokat és emeléseket, frekvenciaváltásokat, valamint az Attack és Grunt összes állását. Hagyjunk ki teljes beállításokat is a köztes értékek előrejelzésének ellenőrzésére.
+Minden fájlban ugyanaz a 0,25 másodperces zaj ismétlődik. A tanítás [24512, 31500), a validáció [32012, 33500), a teszt [34012, 35800) mintákon fut. Csak a tanítási szakasznál átlagoljuk az ismétlést 48 000 mintával későbbről. Az eredmény független basszus DI-ra még nincs igazolva.
+
+A következő [46 lépéses Audio Suite terv](https://github.com/edeori/moth-audio-suite/blob/a0672c3/docs/DarkBass-conditional.md) négy teljes Drive × Blend állást jelöl ki ellenőrzésre. A jelenlegi tanítószkript a régi mérés fájlszerkezetéhez készült. Az új sorozatot a tényleges kezelőértékekkel és új időablakokkal kell majd bekötni.
 
 ## Fordítás macOS-en
 
-A repo gyökeréből, a szomszédos MothProduction-Shared-VST/MothEngine könyvtárral (tesztelve a b926524 verzióval). Az útvonalak a MOTH_ENGINE, MOTH_SDK és MOTH_AU_SDK CMake változókkal adhatók meg.
+A repo gyökeréből, a szomszédos MothProduction-Shared-VST/MothEngine könyvtárral (tesztelve a c2cc6d5 verzióval). Az útvonalak a MOTH_ENGINE, MOTH_SDK és MOTH_AU_SDK CMake változókkal adhatók meg.
 
 ```sh
-cmake -S Neural -B build/neural -DCMAKE_BUILD_TYPE=Release
+cmake -S Neural -B build/neural -DMOTH_VERSION=0.2.0 -DCMAKE_BUILD_TYPE=Release
 cmake --build build/neural -j5
 ctest --test-dir build/neural --output-on-failure
 open build/neural/engine/DarkBassNeural.app
 ```
 
-A VST3 ellenőrzése mind a 16 állásban, mindkét módban, 127 és 512 mintás blokkokkal fut.
+A VST3 ellenőrzése mind a 16 állásban, 127 és 512 mintás blokkokkal fut.
 
 ```sh
 python3.12 -m venv build/neural-env

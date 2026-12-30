@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(DarkBassNeural VERSION 0.1.0 LANGUAGES CXX)
+project(DarkBassNeural VERSION 0.2.0 LANGUAGES CXX)
 include(CTest)
 set(MOTH_ENGINE "${CMAKE_CURRENT_SOURCE_DIR}/../../MothProduction-Shared-VST/MothEngine" CACHE PATH "MothEngine repository")
 set(MOTH_PRODUCT "${CMAKE_CURRENT_SOURCE_DIR}/DarkBassNeural")

@@ -6,7 +6,7 @@ A natív pedál a JUCE DarkBass eredeti grafikáját, kezelőit, tartományait �
 
 ## Működés
 
-A 8 potit húzással, a 4 háromállású kapcsolót kattintással vagy vízszintes húzással lehet állítani. A Distortion kiiktatja a torzító ágat, az Engage a teljes pedált kapcsolja. Középre állított Mid potinál a hozzá tartozó frekvenciaváltás hatástalan.
+A nyolc poti húzással állítható. A négy kapcsolónál kattints közvetlenül a kívánt feliratra. A sárga jelzi az aktív állást. A karra kattintva körbeléptethetsz, vízszintesen húzva is válthatsz. A Distortion kiiktatja a torzító ágat, az Engage a teljes pedált kapcsolja. Középre állított Mid potinál a hozzá tartozó frekvenciaváltás hatástalan.
 
 A [21 fizikai felvételből](../docs/B7K-Ultra-Egyesitett-Meres-2026-11-03/) 16 eltérő állás áll rendelkezésre. A 01, 03, 07 és 11 a tiszta referencia átlagát adja, a 13 és 17 ismétlési próba. A 01 kézi bejegyzése egy pont, ennél a visszaigazolt kért állást vettük alapul. A 9 és 2 órás állást 20 és 70 százalékként közelítjük.
 

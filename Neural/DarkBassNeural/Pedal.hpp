@@ -116,9 +116,34 @@ struct Art {
       int k = int(lround(2 * s[i]));
       if (i >= 10)
         text([@(controls[i].name) uppercaseString], x, 621.5, 23, true);
-      NSString *v = @(controls[i].choices[k]);
-      text(i < 10 ? v : v.uppercaseString, x, i < 10 ? 410.5 : 739.5,
-           i < 10 ? 19 : 21);
+      for (int j = 0; j < 3; j++) {
+        const auto r = choice(i, j);
+        const bool active = j == k;
+        auto box = NSMakeRect((r.x - r.w / 2) / .75 + 1,
+                              1024 - (r.y + r.h / 2) / .75 + 2,
+                              r.w / .75 - 2, r.h / .75 - 4);
+        auto tile = [NSBezierPath bezierPathWithRoundedRect:box
+                                                   xRadius:5 yRadius:5];
+        NSColor *amber = [NSColor colorWithRed:1 green:.78 blue:.28 alpha:1];
+        [(active ? amber : [NSColor colorWithWhite:.075 alpha:.97]) setFill];
+        [tile fill];
+        [[NSColor colorWithWhite:.85 alpha:.38] setStroke];
+        [tile stroke];
+        NSString *name = @(controls[i].choices[j]);
+        if (i >= 10)
+          name = name.uppercaseString;
+        NSFont *font = [NSFontManager.sharedFontManager
+            convertFont:labelFont toSize:i < 10 ? 17 : 20];
+        auto attrs = @{
+          NSFontAttributeName : font,
+          NSForegroundColorAttributeName : active ? NSColor.blackColor
+                                                   : NSColor.whiteColor
+        };
+        auto size = [name sizeWithAttributes:attrs];
+        [name drawAtPoint:NSMakePoint(NSMidX(box) - size.width / 2,
+                                      NSMidY(box) - size.height / 2)
+           withAttributes:attrs];
+      }
       circle(x, y, 29 / .75, [NSColor colorWithWhite:.76 alpha:1]);
       circle(x, y, 25 / .75, [NSColor colorWithWhite:.065 alpha:1]);
       NSPoint tip = NSMakePoint(x + sin((k - 1) * .6) * 22 / .75,

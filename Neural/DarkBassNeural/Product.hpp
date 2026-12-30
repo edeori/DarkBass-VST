@@ -3,6 +3,7 @@
 #include <moth/Smoothing.hpp>
 #include <moth/Voice.hpp>
 
+#define MOTH_PEDAL_CHOICES
 #define MOTH_PEDAL_LAYOUT "Pedal.hpp"
 namespace pedal {
 constexpr int width = 936, height = 768;
@@ -15,9 +16,15 @@ constexpr Target at(double x, double y, double w = 160, double h = 160) {
 constexpr Target targets[]{
     at(240, 241),           at(496, 241),           at(750, 241),
     at(1008, 241),          at(240, 486),           at(496, 486),
-    at(750, 486),           at(1008, 486),          at(365, 360, 68, 72),
-    at(879, 360, 68, 72),   at(496, 682, 68, 72),   at(750, 682, 68, 72),
+    at(750, 486),           at(1008, 486),          at(365, 388, 76, 80),
+    at(879, 388, 76, 80),   at(496, 682, 68, 72),   at(750, 682, 68, 72),
     at(227, 749, 220, 218), at(1018, 749, 220, 218)};
+// All three labels use the same rectangles for drawing and hit testing.
+constexpr Target choice(int i, int k) {
+  double step = i < 10 ? 56 : 68;
+  return at(targets[i].x / .75 + (k - 1) * step, i < 10 ? 331 : 743,
+            step, 36);
+}
 constexpr const char *low[]{"250 Hz", "500 Hz", "1 kHz"};
 constexpr const char *high[]{"750 Hz", "1.5 kHz", "3 kHz"};
 constexpr const char *tone[]{"Cut", "Flat", "Boost"};
